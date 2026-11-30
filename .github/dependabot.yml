@@ -1,5 +1,4 @@
 # Dependabot version updates, grouped so that each run opens only a few PRs.
-# The Inkvero packages come from vendor/ until they are published (npm run update-inkvero).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -21,7 +20,6 @@ updates:
       major-updates:
         update-types: [major]
     ignore:
-      - dependency-name: "@inkvero/*"
       # pdfjs-dist must match the version the Inkvero packages depend on
       - dependency-name: pdfjs-dist
       # typescript-eslint 8 declares a peer range of typescript <6.1.0

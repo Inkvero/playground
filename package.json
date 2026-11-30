@@ -18,13 +18,12 @@
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "samples": "node scripts/make-samples.mjs",
-    "update-inkvero": "node scripts/update-inkvero.mjs"
+    "samples": "node scripts/make-samples.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
-    "@inkvero/pdf-editor": "file:vendor/inkvero-pdf-editor-0.1.0.tgz",
-    "@inkvero/pdf-viewer": "file:vendor/inkvero-pdf-viewer-0.1.0.tgz",
+    "@inkvero/pdf-editor": "0.1.0",
+    "@inkvero/pdf-viewer": "0.1.0",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"

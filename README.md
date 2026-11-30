@@ -49,21 +49,10 @@ worker and data, the editor's fonts, the OCR engine and its English and German d
 versions of the packages that ship those files (`scripts/assets-key.mjs`), so the folder can be cached as immutable:
 an update lands in a new folder. The folder is git-ignored.
 
-### The Inkvero packages (temporary)
+### The Inkvero packages
 
-Until `@inkvero/pdf-viewer` and `@inkvero/pdf-editor` are published on npm, they are installed from packed tarballs
-in `vendor/` (`"file:vendor/…tgz"` in `package.json`), so `npm ci` works anywhere, including on Vercel. To update
-them from a checkout of the library repository:
-
-```sh
-npm run update-inkvero                      # builds and packs ../inkvero
-npm run update-inkvero -- /path/to/inkvero  # or another checkout (or set INKVERO_REPO)
-npm run update-inkvero -- --no-build        # pack what is built there now
-```
-
-The script builds the packages, packs them into `vendor/`, points `package.json` at the tarballs and refreshes
-`package-lock.json`. Commit `vendor/`, `package.json` and `package-lock.json` together. Once the packages are
-published, replace the `file:` dependencies with plain versions, and delete `vendor/` and the script.
+`@inkvero/pdf-viewer` and `@inkvero/pdf-editor` are installed from npm, pinned to an exact version in
+`package.json`. To move to a newer release, set both to the same version and run `npm install`.
 
 ## Deploying
 
