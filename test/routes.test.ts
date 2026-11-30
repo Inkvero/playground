@@ -1,0 +1,34 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest';
+import { headTags, robots, sitemap } from '../build/site-plugin';
+import { NOT_FOUND, ROUTES, routeMeta } from '../src/routes/meta';
+import { SITE_ORIGIN } from '../src/site';
+
+describe('route metadata', () => {
+  it('finds routes, ignores a trailing slash and falls back to the 404 page', () => {
+    expect(routeMeta('/').path).toBe('/');
+    expect(routeMeta('/editor/').path).toBe('/editor');
+    expect(routeMeta('/nope')).toBe(NOT_FOUND);
+  });
+
+  it('gives every route its own file, title and description', () => {
+    expect(new Set(ROUTES.map((r) => r.file)).size).toBe(ROUTES.length);
+    expect(new Set(ROUTES.map((r) => r.title)).size).toBe(ROUTES.length);
+    for (const r of ROUTES) expect(r.description.length).toBeGreaterThan(60);
+  });
+
+  it('writes head tags from the one origin constant', () => {
+    const tags = headTags(routeMeta('/viewer'));
+    expect(tags).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/viewer" />`);
+    expect(tags).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/og-image.png" />`);
+    expect(tags).toContain('<meta name="twitter:card" content="summary_large_image" />');
+    expect(tags).toContain('<title>PDF viewer · Inkvero</title>');
+  });
+
+  it('lists the routes in sitemap.xml and points robots.txt at it', () => {
+    const xml = sitemap();
+    for (const r of ROUTES) expect(xml).toContain(`<loc>${SITE_ORIGIN}${r.path}</loc>`);
+    expect(xml).not.toContain('/404');
+    expect(robots()).toBe(`User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
+  });
+});

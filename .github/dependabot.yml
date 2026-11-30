@@ -1,0 +1,40 @@
+# Dependabot version updates, grouped so that each run opens only a few PRs.
+# The Inkvero packages come from vendor/ until they are published (npm run update-inkvero).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    # Keep exact pins exact.
+    versioning-strategy: increase
+    commit-message:
+      prefix: deps
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      production-dependencies:
+        dependency-type: production
+        update-types: [minor, patch]
+      major-updates:
+        update-types: [major]
+    ignore:
+      - dependency-name: "@inkvero/*"
+      # pdfjs-dist must match the version the Inkvero packages depend on
+      - dependency-name: pdfjs-dist
+      # typescript-eslint 8 declares a peer range of typescript <6.1.0
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: deps
+    groups:
+      github-actions:
+        patterns: ["*"]
