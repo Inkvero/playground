@@ -9,3 +9,4 @@ dist-ssr
 coverage
 # runtime files copied from the packages by `npm run assets` (predev / prebuild)
 public/inkvero/
+.env*
