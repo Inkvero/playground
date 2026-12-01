@@ -43,6 +43,13 @@ export const ROUTES: RouteMeta[] = [
     sitemap: true,
   },
   {
+    path: '/renderer',
+    file: 'renderer.html',
+    title: 'PDF renderer' + suffix,
+    description: 'Documents made with @inkvero/pdf-renderer, a Node library that writes tagged, deterministic PDF/A-2a: a letter, an invoice and a form in the live viewer, next to the code that made them.',
+    sitemap: true,
+  },
+  {
     path: '/features',
     file: 'features.html',
     title: 'Features' + suffix,

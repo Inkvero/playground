@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { headTags, robots, sitemap } from '../build/site-plugin';
 import { NOT_FOUND, ROUTES, routeMeta } from '../src/routes/meta';
@@ -35,5 +36,17 @@ describe('route metadata', () => {
   it('links the renderer docs and leaves the library repository link alone', () => {
     expect(RENDERER_DOCS.limits).toBe('https://github.com/Inkvero/pdf-renderer/blob/main/docs/limits.md');
     expect(REPO_URL).toBe('https://github.com/Inkvero/inkvero');
+  });
+
+  it('has a vercel.json rewrite for every route', () => {
+    const { rewrites } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as {
+      rewrites: { source: string; destination: string }[];
+    };
+    for (const r of ROUTES.slice(1)) expect(rewrites).toContainEqual({ source: r.path, destination: '/' + r.file });
+  });
+
+  it('writes head tags and a sitemap entry for /renderer', () => {
+    expect(headTags(routeMeta('/renderer'))).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/renderer" />`);
+    expect(sitemap()).toContain('/renderer</loc>');
   });
 });
