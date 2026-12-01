@@ -1,17 +1,20 @@
 # Inkvero playground
 
-The showroom for [Inkvero](https://github.com/Inkvero/inkvero), the open-source PDF viewer and PDF editor for React:
-try both components live with sample documents or your own PDF. Everything runs in the browser. Files you open
-never leave your device: there is no backend, no analytics, no cookies, and nothing is loaded from other origins.
+The showroom for [Inkvero](https://github.com/Inkvero/inkvero), the open-source PDF viewer and PDF editor for React, and
+the PDF renderer, a Node library that writes tagged PDF/A-2a. Try the two components live with sample documents or
+your own PDF; the renderer's documents are shown next to the code that made them. The components run in the browser,
+and files you open in them never leave your device: there is no backend, no analytics, no cookies, and nothing is
+loaded from other origins.
 
 ## What it shows
 
 | Route | |
 | --- | --- |
-| `/` | A live `<PdfViewer>` in the hero, a few samples, the feature groups, install and usage snippets for both packages, and how the site handles privacy. |
+| `/` | A live `<PdfViewer>` in the hero, a few samples, the feature groups, install and usage snippets for the packages, and how the site handles privacy. |
 | `/showroom` | Every sample PDF with a rendered first page, what it demonstrates, and View / Edit buttons. |
 | `/viewer` | `<PdfViewer>` at full height with a sample picker and "Open your own PDF" (button or drag and drop). A developer panel calls the imperative handle, logs `onDocumentLoad` / `onPageChange` / `onError`, sets the props, and shows the JSX for the current configuration. |
 | `/editor` | `<PdfEditor>` at full height with a "Try this" guide for the open sample, feature switches (`features={…}`), `getPdf()`, an `onSave` demo, an event log and the JSX. The editor is mounted on this route only (one editor per page). |
+| `/renderer` | Documents made with `@inkvero/pdf-renderer` (a letter, an invoice and a form) in the live viewer, next to the code that made them. |
 | `/features` | The capability list, grouped, with notes on the limits of redaction, passwords and signatures. |
 | `/developers` | Install, runtime files, usage, the props tables and handles, theming and integration notes. |
 
@@ -38,8 +41,10 @@ them, edit the examples and run:
 npm run examples
 ```
 
-Use an official Node build (for example from nvm), so the output does not depend on the build. After updating
-`@inkvero/pdf-renderer`, run `npm run examples`; `npm test` fails until you do.
+Both the PDFs and `src/generated/rendered.json` are committed, and `examples/` holds the sources and fonts. Use an
+official Node build (for example from nvm): the PDF bytes depend on Node's zlib. After updating
+`@inkvero/pdf-renderer`, run `npm run examples`; `npm test` fails while the committed files are stale. CI also has a
+job that validates the three generated PDFs as PDF/A-2a with veraPDF.
 
 ## Local development
 
@@ -63,8 +68,10 @@ an update lands in a new folder. The folder is git-ignored.
 
 ### The Inkvero packages
 
-`@inkvero/pdf-viewer` and `@inkvero/pdf-editor` are installed from npm, pinned to an exact version in
-`package.json`. To move to a newer release, set both to the same version and run `npm install`.
+All three are installed from npm and pinned to an exact version in `package.json`: `@inkvero/pdf-viewer` and
+`@inkvero/pdf-editor` in `dependencies` (they run in the browser), `@inkvero/pdf-renderer` in `devDependencies` (it
+runs only in Node, in the examples script). To move the viewer and editor to a newer release, set both to the same
+version and run `npm install`. After moving the renderer, run `npm run examples`.
 
 ## Deploying
 

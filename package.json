@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Showroom and playground for the Inkvero PDF viewer and PDF editor React components. Everything runs in the browser.",
+  "description": "Showroom and playground for Inkvero: the PDF viewer and PDF editor React components, which run in the browser, and the PDF renderer, a Node library that writes tagged PDF/A-2a.",
   "license": "Apache-2.0",
   "engines": {
     "node": ">=22.18"

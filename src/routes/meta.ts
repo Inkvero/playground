@@ -17,15 +17,15 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/',
     file: 'index.html',
-    title: 'Inkvero: open-source PDF viewer and editor for React',
-    description: 'Inkvero is an open-source PDF viewer and PDF editor for React. Everything happens in the browser: files never leave the device. Try both live with sample documents.',
+    title: 'Inkvero: open-source PDF viewer, editor and renderer',
+    description: 'Inkvero is a family of open-source PDF libraries: a viewer and an editor for React that run in the browser, and a Node library that writes tagged PDF/A-2a. Try them live with sample documents.',
     sitemap: true,
   },
   {
     path: '/showroom',
     file: 'showroom.html',
     title: 'Showroom' + suffix,
-    description: 'Sample PDFs to try Inkvero with: a brochure with bookmarks, an interactive form with live totals, annotations, a tilted scan for deskew and OCR, a contract to redact, a long report and slides.',
+    description: 'Sample PDFs to try the Inkvero viewer and editor with, and documents made by the renderer: a brochure with bookmarks, an interactive form with live totals, annotations, a tilted scan for deskew and OCR, a contract to redact, a long report, slides, and a letter, an invoice and a form from the renderer.',
     sitemap: true,
   },
   {
@@ -53,14 +53,14 @@ export const ROUTES: RouteMeta[] = [
     path: '/features',
     file: 'features.html',
     title: 'Features' + suffix,
-    description: 'Everything the Inkvero PDF viewer and editor can do, grouped by task, with honest notes on the limits of redaction, passwords and signatures.',
+    description: 'Everything the Inkvero PDF viewer, editor and renderer can do, grouped by task, with honest notes on the limits of redaction, passwords, signatures and generated PDF/A.',
     sitemap: true,
   },
   {
     path: '/developers',
     file: 'developers.html',
     title: 'Developers' + suffix,
-    description: 'Install @inkvero/pdf-viewer and @inkvero/pdf-editor, copy the runtime files, and use the components: props, handles, theming and integration notes.',
+    description: 'Install @inkvero/pdf-viewer and @inkvero/pdf-editor and copy the runtime files, or install @inkvero/pdf-renderer in Node: props, handles, theming and integration notes.',
     sitemap: true,
   },
 ];
@@ -69,7 +69,7 @@ export const NOT_FOUND: RouteMeta = {
   path: '/404',
   file: '404.html',
   title: 'Page not found' + suffix,
-  description: 'This page does not exist. Try the Inkvero viewer, editor or the showroom of sample PDFs.',
+  description: 'This page does not exist. Try the Inkvero viewer, editor, renderer or the showroom of sample PDFs.',
   sitemap: false,
 };
 

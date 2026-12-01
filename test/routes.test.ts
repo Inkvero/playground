@@ -50,4 +50,12 @@ describe('route metadata', () => {
     expect(headTags(routeMeta('/renderer'))).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/renderer" />`);
     expect(sitemap()).toContain('/renderer</loc>');
   });
+
+  it('speaks of three libraries in the metadata', () => {
+    const home = routeMeta('/');
+    expect(home.title).toBe('Inkvero: open-source PDF viewer, editor and renderer');
+    expect(home.description).toContain('a Node library that writes tagged PDF/A-2a');
+    for (const p of ['/showroom', '/features', '/developers']) expect(routeMeta(p).description).toContain('renderer');
+    expect(headTags(home)).toContain('og:image:alt" content="Inkvero: open-source PDF viewer, editor and renderer"');
+  });
 });

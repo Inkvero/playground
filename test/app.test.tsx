@@ -50,7 +50,7 @@ describe('routing', () => {
     renderAt('/');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Open-source PDF tools');
     expect((await screen.findByTestId('pdf-viewer')).getAttribute('data-file')).toBe('/samples/welcome.pdf');
-    expect(document.title).toBe('Inkvero: open-source PDF viewer and editor for React');
+    expect(document.title).toBe('Inkvero: open-source PDF viewer, editor and renderer');
     expect(screen.queryByTestId('pdf-editor')).toBeNull();
   });
 
