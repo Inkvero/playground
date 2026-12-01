@@ -196,7 +196,7 @@ describe('editor page', () => {
     expect(document.querySelector('pre code')!.textContent).toContain('features={{ ocr: false, redact: false }}');
   });
 
-  it('calls getPdf() and shows the size, and reports onSave', async () => {
+  it('calls getPdf() and shows the size', async () => {
     const user = userEvent.setup();
     renderAt('/editor');
     await screen.findByTestId('pdf-editor');
@@ -205,11 +205,74 @@ describe('editor page', () => {
     await user.click(screen.getByRole('button', { name: 'getPdf()' }));
     expect(getPdf).toHaveBeenCalled();
     expect((await screen.findAllByText(/2\.00 KB \(2,048 bytes\)/)).length).toBeGreaterThan(0);
+  });
+
+  it('lets the editor save a file by default: no onSave is passed', async () => {
+    const user = userEvent.setup();
+    renderAt('/editor');
+    await screen.findByTestId('pdf-editor');
+    expect(editorProps.mock.lastCall![0]).not.toHaveProperty('onSave', expect.anything());
+    await user.click(screen.getByRole('button', { name: /^Developer$/ }));
+    await user.click(screen.getByRole('tab', { name: 'API' }));
+    const demo = screen.getByRole('switch', { name: /Hand Download to onSave/ });
+    expect(demo.getAttribute('aria-checked')).toBe('false');
+    expect(screen.getByText(/Off: Download and Ctrl\/⌘ S save .*-edited\.pdf/)).toBeTruthy();
+    expect(screen.queryByRole('status')?.textContent ?? '').toBe('');
+    await user.click(screen.getByRole('tab', { name: 'Code' }));
+    expect(document.querySelector('pre code')!.textContent).not.toContain('onSave');
+  });
+
+  it('hands Download to onSave when the demo is on, and shows the bytes next to the editor', async () => {
+    const user = userEvent.setup();
+    renderAt('/editor');
+    await screen.findByTestId('pdf-editor');
+    await user.click(screen.getByRole('button', { name: /^Developer$/ }));
+    await user.click(screen.getByRole('tab', { name: 'API' }));
+    await user.click(screen.getByRole('switch', { name: /Hand Download to onSave/ }));
+    expect(screen.getByText(/On: Download and Ctrl\/⌘ S call onSave with the bytes and save no file/)).toBeTruthy();
+    const { onSave } = editorProps.mock.lastCall![0] as { onSave: (b: Uint8Array, n: string) => Promise<void> };
+    expect(typeof onSave).toBe('function');
+    URL.createObjectURL = vi.fn(() => 'blob:test');
+    URL.revokeObjectURL = vi.fn();
+    await act(() => onSave(new Uint8Array(10), 'welcome-edited.pdf'));
+    // the Developer panel is closed: the notice is on the page, announced as a status
+    await user.click(screen.getByRole('button', { name: 'Close developer' }));
+    const notice = screen.getByRole('status');
+    expect(notice.textContent).toContain('No file was saved');
+    expect(notice.textContent).toContain('10 B');
+    const link = within(notice).getByRole('link', { name: /Save welcome-edited\.pdf/ });
+    expect(link.getAttribute('download')).toBe('welcome-edited.pdf');
+    expect(link.getAttribute('href')).toBe('blob:test');
+    await user.click(within(notice).getByRole('button', { name: 'Dismiss' }));
+    expect(screen.getByRole('status').textContent).toBe('');
+  });
+
+  it('keeps the saved bytes in the Developer panel and clears the notice when the demo is switched off', async () => {
+    const user = userEvent.setup();
+    renderAt('/editor');
+    await screen.findByTestId('pdf-editor');
+    await user.click(screen.getByRole('button', { name: /^Developer$/ }));
+    await user.click(screen.getByRole('tab', { name: 'API' }));
+    await user.click(screen.getByRole('switch', { name: /Hand Download to onSave/ }));
     const { onSave } = editorProps.mock.lastCall![0] as { onSave: (b: Uint8Array, n: string) => Promise<void> };
     URL.createObjectURL = vi.fn(() => 'blob:test');
     URL.revokeObjectURL = vi.fn();
     await act(() => onSave(new Uint8Array(10), 'welcome.pdf'));
     expect((screen.getByRole('link', { name: /Save what onSave received/ })).getAttribute('download')).toBe('welcome.pdf');
+    await user.click(screen.getByRole('switch', { name: /Hand Download to onSave/ }));
+    expect(screen.getByRole('status').textContent).toBe('');
+    expect(editorProps.mock.lastCall![0]).not.toHaveProperty('onSave', expect.anything());
+  });
+
+  it('shows onSave in the code only when the demo is on', async () => {
+    const user = userEvent.setup();
+    renderAt('/editor');
+    await screen.findByTestId('pdf-editor');
+    await user.click(screen.getByRole('button', { name: /^Developer$/ }));
+    await user.click(screen.getByRole('tab', { name: 'API' }));
+    await user.click(screen.getByRole('switch', { name: /Hand Download to onSave/ }));
+    await user.click(screen.getByRole('tab', { name: 'Code' }));
+    expect(document.querySelector('pre code')!.textContent).toContain('onSave={');
   });
 });
 

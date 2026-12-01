@@ -42,12 +42,13 @@ export default function EditorPage() {
   const [dev, setDev] = useState(false);
   const [tab, setTab] = useState<DevTab>('features');
   const [features, setFeatures] = useState<EditorFeatures>({});
-  const [useOnSave, setUseOnSave] = useState(true);
+  const [useOnSave, setUseOnSave] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState<DocChoice | null>(null);
   const editor = useRef<PdfEditorHandle>(null);
   const log = useLog();
   const [saved, setSaved] = useState<{ url: string; name: string; size: number } | null>(null);
+  const [noticeOpen, setNoticeOpen] = useState(false);
 
   const file = own ?? sampleUrl(sampleId);
   const src: FileSource = own ? { kind: 'file', name: own.name } : { kind: 'url', url: sampleUrl(sampleId) };
@@ -71,9 +72,14 @@ export default function EditorPage() {
   const addLog = log.add;
   const onSave = useCallback(async (bytes: Uint8Array, name: string) => {
     addLog('event', 'onSave', `${name}, ${formatBytes(bytes.length)} (${bytes.length.toLocaleString('en-GB')} bytes)`);
+    setNoticeOpen(true);
     setSaved({ url: URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' })), name, size: bytes.length });
   }, [addLog]);
   useEffect(() => () => { if (saved) URL.revokeObjectURL(saved.url); }, [saved]);
+  const setDemo = useCallback((on: boolean) => {
+    setUseOnSave(on);
+    if (!on) { setSaved(null); setNoticeOpen(false); }
+  }, []);
 
   const onChange = useCallback((d: boolean) => {
     setDirty(d);
@@ -98,6 +104,19 @@ export default function EditorPage() {
             <Code width={16} height={16} /> Developer
           </button>
         </div>
+      </div>
+      <div role="status">
+        {useOnSave && saved && noticeOpen && (
+          <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-line bg-brand-soft px-5 py-2 text-sm text-brand-ink">
+            <span>
+              No file was saved: this page received {formatBytes(saved.size)} through <code>onSave</code> instead.
+            </span>
+            <span className="ml-auto flex gap-2">
+              <a className="btn btn-primary btn-sm" href={saved.url} download={saved.name}>Save {saved.name}</a>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setNoticeOpen(false)}>Dismiss</button>
+            </span>
+          </div>
+        )}
       </div>
       {pending && (
         <div role="alert" className="flex shrink-0 flex-wrap items-center gap-3 border-b border-[#fde68a] bg-[#fffbeb] px-5 py-2 text-sm text-[#713f12]">
@@ -151,7 +170,7 @@ export default function EditorPage() {
                 </PanelSection>
               )}
               {tab === 'api' && (
-                <ApiPanel editor={editor} log={log} useOnSave={useOnSave} setUseOnSave={setUseOnSave} saved={saved} />
+                <ApiPanel editor={editor} log={log} useOnSave={useOnSave} setUseOnSave={setDemo} saved={saved} />
               )}
               {tab === 'code' && (
                 <PanelSection title="JSX for this configuration">
@@ -239,13 +258,15 @@ function ApiPanel({ editor, log, useOnSave, setUseOnSave, saved }: {
       <PanelSection title="onSave">
         <Switch
           label="Hand Download to onSave"
-          hint="Download and Ctrl/⌘ S call onSave with the bytes instead of saving a file"
+          hint={useOnSave
+            ? 'On: Download and Ctrl/⌘ S call onSave with the bytes and save no file'
+            : 'Off: Download and Ctrl/⌘ S save a <name>-edited.pdf file in the browser'}
           checked={useOnSave}
           onChange={setUseOnSave}
         />
         {useOnSave && (
           <p className="mt-2 text-xs leading-5 text-subtle">
-            Press Download in the editor. In your app, onSave would store the bytes; here they stay in the tab and you can save them below.
+            Press Download in the editor. In your app, onSave would store the bytes; here they stay in the tab, and a notice above the editor lets you save them.
           </p>
         )}
         {saved && (

@@ -38,6 +38,11 @@ describe('editor code', () => {
     expect(editorCode(url, {})).not.toContain('features=');
   });
 
+  it('leaves onSave out unless asked for', () => {
+    expect(editorCode(url, {}, { handle: true })).not.toContain('onSave');
+    expect(editorCode(url, {})).not.toContain('onSave');
+  });
+
   it('adds onSave and the handle on request', () => {
     const code = editorCode(url, {}, { onSave: true, handle: true });
     expect(code).toContain('onSave={async (bytes, name) => { await upload(bytes, name); }}');
