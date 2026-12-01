@@ -174,7 +174,7 @@ export function parseRendererReadme(md: string): RendererDocs {
   const does = need(/^What it does$/i, 'What it does');
   const doesNot = need(/^What it does not do$/i, 'What it does not do');
   const errors = need(/^Errors$/i, 'Errors');
-  const limits = need(/^Limits$/i, 'Limits');
+  const limits = find(secs, /^Limits$/i);
   const optionRows = firstTable(options.body).map(([n = '', description = '']) => ({ name: stripTicks(n), description }));
   if (!optionRows.length) throw new Error(`README of ${name}: empty options table`);
   const codes = [...new Set([...errors.body.matchAll(/`([A-Z][A-Z_]+)`/g)].map((m) => m[1]!))];
@@ -188,7 +188,7 @@ export function parseRendererReadme(md: string): RendererDocs {
     does: bullets(does.body),
     doesNot: bullets(doesNot.body),
     errors: codes,
-    limits: firstTable(limits.body).map(([n = '', def = '']) => ({ name: stripTicks(n), default: def })),
+    limits: firstTable(limits?.body ?? '').map(([n = '', def = '']) => ({ name: stripTicks(n), default: def })),
   };
 }
 

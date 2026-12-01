@@ -33,4 +33,5 @@ export const RENDERER_DOCS = {
   documentTree: rendererDoc('docs/document-tree.md'),
   limits: rendererDoc('docs/limits.md'),
   errors: rendererDoc('docs/limits.md#errors'),
+  issues: `${RENDERER_REPO_URL}/issues`,
 } as const;

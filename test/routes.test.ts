@@ -35,6 +35,7 @@ describe('route metadata', () => {
 
   it('links the renderer docs and leaves the library repository link alone', () => {
     expect(RENDERER_DOCS.limits).toBe('https://github.com/Inkvero/pdf-renderer/blob/main/docs/limits.md');
+    expect(RENDERER_DOCS.issues).toBe('https://github.com/Inkvero/pdf-renderer/issues');
     expect(REPO_URL).toBe('https://github.com/Inkvero/inkvero');
   });
 

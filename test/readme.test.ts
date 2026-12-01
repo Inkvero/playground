@@ -118,9 +118,25 @@ describe('README parsing', () => {
       expect(docs.doesNot).toEqual(['No justified text.']);
     });
 
-    it.each(['Options', 'What it does not do', 'Example', 'Errors'])('throws when "%s" is missing', (title) => {
+    it.each(['Install', 'Example', 'Options', 'What it does', 'What it does not do', 'Errors'])('throws when "%s" is missing', (title) => {
       const md = fixture.replace(new RegExp(`^## ${title}$`, 'm'), '## Renamed');
-      expect(() => parseRendererReadme(md)).toThrow(new RegExp(`@x/r.*${title}`));
+      expect(() => parseRendererReadme(md)).toThrow(new Error(`README of @x/r: no "${title}" section`));
+    });
+
+    it('parses a README without a Limits section', () => {
+      expect(parseRendererReadme(fixture.replace(/^## Limits$[\s\S]*$/m, '')).limits).toEqual([]);
+    });
+
+    it('throws for an empty options table, no error codes and no example code', () => {
+      expect(() => parseRendererReadme(fixture.replace('| `fonts` | Fonts. |\n', ''))).toThrow(
+        new Error('README of @x/r: empty options table'),
+      );
+      expect(() => parseRendererReadme(fixture.replace('Codes: `TIMEOUT` and `INTERNAL`.', 'None.'))).toThrow(
+        new Error('README of @x/r: no error codes'),
+      );
+      expect(() => parseRendererReadme(fixture.replace("```js\nimport { render } from '@x/r';\n```", 'text'))).toThrow(
+        new Error('README of @x/r: no code in "Example"'),
+      );
     });
 
     it('lists top-level bullets only', () => {
