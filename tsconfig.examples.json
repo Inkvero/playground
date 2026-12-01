@@ -8,5 +8,5 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true
   },
-  "include": ["examples", "scripts/render-examples.ts", "src/lib/rendered.ts"]
+  "include": ["examples", "scripts/render-examples.ts", "src/lib/examples.ts", "src/lib/rendered.ts"]
 }

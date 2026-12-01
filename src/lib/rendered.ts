@@ -1,10 +1,11 @@
 // The example documents the site shows, rendered to committed PDF files by `scripts/render-examples.ts`.
 
 import manifest from '../generated/rendered.json';
+import { EXAMPLE_IDS } from './examples';
+import type { ExampleId } from './examples';
 
-export type ExampleId = 'letter' | 'invoice' | 'form';
-
-export const EXAMPLE_IDS: readonly ExampleId[] = ['letter', 'invoice', 'form'];
+export { EXAMPLE_IDS };
+export type { ExampleId };
 
 export interface RenderedExample {
   id: ExampleId;

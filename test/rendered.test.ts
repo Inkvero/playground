@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +13,14 @@ import type { RenderedManifest } from '../src/lib/rendered.ts';
 const root = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 
 describe('example documents', () => {
+  it('the example script loads in plain Node', () => {
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', "await import('./examples/render.ts')"], {
+      cwd: root(''),
+      encoding: 'utf8',
+    });
+    expect(r.status, r.stderr).toBe(0);
+  }, 60_000);
+
   it('renders each example with the pinned renderer', async () => {
     expect((await renderExample('letter')).pageCount).toBe(2);
     expect((await renderExample('invoice')).pageCount).toBe(3);
