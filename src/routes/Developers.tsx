@@ -108,6 +108,8 @@ export default function Developers() {
   const param = useSearchParam('package');
   // A tab picked by hand holds only while the parameter it was picked under stays the same.
   const [picked, setPicked] = useState<{ param: string | null; pkg: Pkg } | null>(null);
+  // A pick holds only while the parameter is unchanged.
+  if (picked && picked.param !== param) setPicked(null);
   const pkg = picked && picked.param === param ? picked.pkg : asPkg(param);
   const docs = pkg === 'renderer' ? rendererDocs : pkg === 'editor' ? editorDocs : viewerDocs;
   const component = pkg === 'editor' ? editorDocs : viewerDocs;

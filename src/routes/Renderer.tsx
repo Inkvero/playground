@@ -64,7 +64,7 @@ export default function Renderer() {
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <div
               role="region"
-              aria-label={`Live PDF viewer showing ${example.title}`}
+              aria-label={`Live PDF viewer showing ${label(example.id)}`}
               className="h-[480px] min-w-0 overflow-hidden rounded-2xl border border-line bg-white shadow-soft lg:h-[640px]"
             >
               <PdfViewer
@@ -85,7 +85,7 @@ export default function Renderer() {
                 onChange={(v) => setTab(v as ResultTab)}
                 tabs={[{ id: 'code', label: 'Code' }, { id: 'shows', label: 'What it shows' }, { id: 'result', label: 'Result' }]}
               />
-              <div {...tabPanelProps('rx', tab)} className="mt-4 min-w-0 outline-none">
+              <div {...tabPanelProps('rx', tab)} className="mt-4 min-w-0 rounded-2xl outline-offset-4">
                 {tab === 'code' && <CodeBlock title={example.source} code={example.code} scroll />}
                 {tab === 'shows' && (
                   <ul className="list-disc space-y-2 pl-5 leading-7 text-muted marker:text-brand">

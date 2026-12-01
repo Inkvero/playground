@@ -25,7 +25,7 @@ export const ROUTES: RouteMeta[] = [
     path: '/showroom',
     file: 'showroom.html',
     title: 'Showroom' + suffix,
-    description: 'Sample PDFs to try the Inkvero viewer and editor with, and documents made by the renderer: a brochure with bookmarks, an interactive form with live totals, annotations, a tilted scan for deskew and OCR, a contract to redact, a long report, slides, and a letter, an invoice and a form from the renderer.',
+    description: 'Sample PDFs to try the Inkvero viewer and editor with: a brochure, forms, annotations, a scan for OCR, a contract to redact, a report, slides. And a letter, an invoice and a form from the renderer.',
     sitemap: true,
   },
   {

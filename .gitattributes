@@ -1,0 +1,4 @@
+examples/*.ts text eol=lf
+src/generated/rendered.json text eol=lf
+*.pdf binary
+*.ttf binary

@@ -228,6 +228,7 @@ describe('renderer page', () => {
     const { RENDERED } = await import('../src/lib/rendered');
     renderAt('/renderer?example=invoice');
     await screen.findByTestId('pdf-viewer');
+    expect(screen.getByRole('region', { name: 'Live PDF viewer showing Invoice over three pages' })).toBeTruthy();
     expect(document.querySelector('pre code')!.textContent).toContain('export function invoice()');
     await user.click(screen.getByRole('tab', { name: 'Result' }));
     const panel = screen.getByRole('tabpanel');
@@ -336,6 +337,22 @@ describe('developers page', () => {
 });
 
 describe('developers page parameter', () => {
+  it('forgets a picked tab when the parameter changes', async () => {
+    const user = userEvent.setup();
+    const { useRouter } = await import('../src/lib/useRouter');
+    let go: (to: string) => void = () => {};
+    function Spy() { go = useRouter().navigate; return null; }
+    window.history.replaceState(null, '', '/developers');
+    render(<Router><Spy /><App /></Router>);
+    await user.click((await screen.findAllByRole('tab', { name: 'Renderer' }))[0]!);
+    expect(screen.getAllByRole('tab', { name: 'Renderer' })[0]!.getAttribute('aria-selected')).toBe('true');
+    act(() => go('/developers?package=editor'));
+    expect(screen.getAllByRole('tab', { name: 'Editor' })[0]!.getAttribute('aria-selected')).toBe('true');
+    act(() => go('/developers'));
+    expect(screen.getAllByRole('tab', { name: 'Viewer' })[0]!.getAttribute('aria-selected')).toBe('true');
+  });
+
+
   it('follows the package parameter after a tab was picked', async () => {
     const user = userEvent.setup();
     const { useRouter } = await import('../src/lib/useRouter');

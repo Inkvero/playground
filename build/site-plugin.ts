@@ -43,7 +43,7 @@ export function headTags(meta: RouteMeta): string {
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Inkvero: open-source PDF viewer, editor and renderer" />`,
+    `<meta property="og:image:alt" content="Inkvero: open-source PDF viewer and editor" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,

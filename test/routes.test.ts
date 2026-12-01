@@ -18,6 +18,13 @@ describe('route metadata', () => {
     for (const r of ROUTES) expect(r.description.length).toBeGreaterThan(60);
   });
 
+  it('keeps titles and descriptions short enough for search results', () => {
+    for (const r of [...ROUTES, NOT_FOUND]) {
+      expect(r.title.length, r.path).toBeLessThanOrEqual(60);
+      expect(r.description.length, r.path).toBeLessThanOrEqual(200);
+    }
+  });
+
   it('writes head tags from the one origin constant', () => {
     const tags = headTags(routeMeta('/viewer'));
     expect(tags).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/viewer" />`);
@@ -56,6 +63,6 @@ describe('route metadata', () => {
     expect(home.title).toBe('Inkvero: open-source PDF viewer, editor and renderer');
     expect(home.description).toContain('a Node library that writes tagged PDF/A-2a');
     for (const p of ['/showroom', '/features', '/developers']) expect(routeMeta(p).description).toContain('renderer');
-    expect(headTags(home)).toContain('og:image:alt" content="Inkvero: open-source PDF viewer, editor and renderer"');
+    expect(headTags(home)).toContain('og:image:alt" content="Inkvero: open-source PDF viewer and editor"');
   });
 });

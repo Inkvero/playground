@@ -11,12 +11,12 @@ loaded from other origins.
 | Route | |
 | --- | --- |
 | `/` | A live `<PdfViewer>` in the hero, a few samples, the feature groups, install and usage snippets for the packages, and how the site handles privacy. |
-| `/showroom` | Every sample PDF with a rendered first page, what it demonstrates, and View / Edit buttons. |
+| `/showroom` | Every sample PDF with a rendered first page, what it demonstrates, and View / Edit buttons. A second group, "Made with the renderer", holds the letter, the invoice and the form, each with a "See the code" link. |
 | `/viewer` | `<PdfViewer>` at full height with a sample picker and "Open your own PDF" (button or drag and drop). A developer panel calls the imperative handle, logs `onDocumentLoad` / `onPageChange` / `onError`, sets the props, and shows the JSX for the current configuration. |
 | `/editor` | `<PdfEditor>` at full height with a "Try this" guide for the open sample, feature switches (`features={…}`), `getPdf()`, an `onSave` demo, an event log and the JSX. The editor is mounted on this route only (one editor per page). |
 | `/renderer` | Documents made with `@inkvero/pdf-renderer` (a letter, an invoice and a form) in the live viewer, next to the code that made them. |
-| `/features` | The capability list, grouped, with notes on the limits of redaction, passwords and signatures. |
-| `/developers` | Install, runtime files, usage, the props tables and handles, theming and integration notes. |
+| `/features` | The capability list, grouped, with a section on the renderer and notes on the limits of redaction, passwords, signatures and generated PDF/A. |
+| `/developers` | Install, runtime files, usage, the props tables and handles, theming and integration notes, with a Renderer tab for the options and errors of `@inkvero/pdf-renderer`. |
 
 The install and usage snippets, props tables and handles are read from the READMEs of the installed packages when
 the site is built (`build/site-plugin.ts`, `src/lib/readme.ts`), so they always match the packages.
