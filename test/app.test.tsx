@@ -281,3 +281,18 @@ describe('header and footer', () => {
     expect(footer.textContent).toContain('a Node library that writes PDF/A. The components run in the browser; files never leave the device.');
   });
 });
+
+describe('features page', () => {
+  it('describes the renderer on the features page', async () => {
+    const { RENDERER_DOCS } = await import('../src/site');
+    renderAt('/features');
+    const heading = await screen.findByRole('heading', { level: 2, name: 'Renderer' });
+    const section = heading.closest('section')!;
+    expect(section.id).toBe('renderer');
+    expect(section.textContent).toContain('Node library');
+    expect(within(section).getAllByRole('listitem').some((li) => li.textContent!.includes('No justified text'))).toBe(true);
+    expect(within(section).getByRole('link', { name: 'See what it makes' }).getAttribute('href')).toBe('/renderer');
+    expect(within(section).getByRole('link', { name: 'All limits' }).getAttribute('href')).toBe(RENDERER_DOCS.limits);
+    expect(within(screen.getByRole('navigation', { name: 'Feature groups' })).getByRole('link', { name: 'Renderer' }).getAttribute('href')).toBe('#renderer');
+  });
+});
