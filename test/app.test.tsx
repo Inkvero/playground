@@ -300,6 +300,8 @@ describe('features page', () => {
     expect(within(section).getByRole('link', { name: 'See what it makes' }).getAttribute('href')).toBe('/renderer');
     expect(within(section).getByRole('link', { name: 'All limits' }).getAttribute('href')).toBe(RENDERER_DOCS.limits);
     expect(within(screen.getByRole('navigation', { name: 'Feature groups' })).getByRole('link', { name: 'Renderer' }).getAttribute('href')).toBe('#renderer');
+    expect(screen.getByText(/The viewer and editor were verified in desktop Chrome/)).toBeTruthy();
+    expect(screen.getByText(/Each card opens the sample that suits it/)).toBeTruthy();
   });
 });
 

@@ -17,7 +17,7 @@ export default function Features() {
           <h1 className="mt-2 max-w-3xl text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">Everything Inkvero does</h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
             Grouped by task. The viewer has the features under View; the editor has all of them. The renderer, a Node library, is at
-            the end.
+            the end. Each card opens the sample that suits it.
           </p>
           <nav aria-label="Feature groups" className="mt-8">
             <ul className="flex flex-wrap gap-2">
@@ -110,7 +110,7 @@ export default function Features() {
                   ))}
                 </ul>
               </div>
-              <aside className="rounded-xl border border-[#fde68a] bg-[#fffbeb] p-5 text-[#713f12]">
+              <div className="rounded-xl border border-[#fde68a] bg-[#fffbeb] p-5 text-[#713f12]">
                 <h3 className="flex items-center gap-2 font-semibold">
                   <Info width={16} height={16} /> What it does not do
                   <span className="rounded-full bg-[#fef3c7] px-2 py-0.5 text-[0.6875rem] font-semibold">Good to know</span>
@@ -123,7 +123,7 @@ export default function Features() {
                     </li>
                   ))}
                 </ul>
-              </aside>
+              </div>
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link to="/renderer" className="btn btn-secondary btn-sm">See what it makes <ArrowRight width={16} height={16} /></Link>
@@ -133,12 +133,14 @@ export default function Features() {
         </div>
         <div className="container-page mt-10">
           <p className="rounded-2xl border border-line bg-surface/60 p-5 text-[0.9375rem] leading-7 text-muted">
-            Verified in desktop Chrome. Safari and Firefox are expected to work but have not been verified yet, and touch input has
-            been tested with simulated touch events only. The complete list is in{' '}
+            The viewer and editor were verified in desktop Chrome. Safari and Firefox are expected to work but have not been verified
+            yet, and touch input has been tested with simulated touch events only. The complete list is in{' '}
             <a className="link" href={DOCS.features}>docs/features.md</a>, and what each feature does not do in{' '}
-            <a className="link" href={DOCS.knownLimits}>docs/known-limits.md</a>. The renderer has its own{' '}
-            <a className="link" href={RENDERER_DOCS.readme}>README</a>, <a className="link" href={RENDERER_DOCS.limits}>limits</a> and{' '}
-            <a className="link" href={RENDERER_REPO_URL}>repository</a>.
+            <a className="link" href={DOCS.knownLimits}>docs/known-limits.md</a>.
+          </p>
+          <p className="mt-4 rounded-2xl border border-line bg-surface/60 p-5 text-[0.9375rem] leading-7 text-muted">
+            The renderer has its own <a className="link" href={RENDERER_DOCS.readme}>README</a>,{' '}
+            <a className="link" href={RENDERER_DOCS.limits}>limits</a> and <a className="link" href={RENDERER_REPO_URL}>repository</a>.
           </p>
         </div>
       </section>
