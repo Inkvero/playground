@@ -1,5 +1,5 @@
 // The site's routing, pages and developer drawers, with the PDF components replaced by light stand-ins.
-import { act, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { forwardRef, useImperativeHandle } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -64,6 +64,18 @@ describe('routing', () => {
     await user.click(screen.getByRole('link', { name: 'Edit “Order form”' }));
     expect(window.location.search).toBe('?doc=form');
     expect((await screen.findByTestId('pdf-editor')).getAttribute('data-file')).toBe('/samples/form.pdf');
+  });
+
+  it('groups the showroom and links generated documents to their code', async () => {
+    renderAt('/showroom');
+    expect(await screen.findByRole('heading', { level: 2, name: 'Made with the renderer' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Samples for the viewer and editor' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'See the code of “Invoice over three pages”' }).getAttribute('href')).toBe('/renderer?example=invoice');
+    expect(screen.getByRole('link', { name: 'Edit “Order form”' })).toBeTruthy();
+    cleanup();
+    renderAt('/');
+    const group = await screen.findByRole('heading', { level: 3, name: 'Made with the renderer' });
+    expect(within(group.parentElement as HTMLElement).getAllByRole('article')).toHaveLength(3);
   });
 
   it('unmounts the editor when leaving its route', async () => {

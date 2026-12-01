@@ -102,6 +102,7 @@ function SectionHead({ eyebrow, title, children, id }: { eyebrow: string; title:
 
 function Gallery() {
   const picks = SAMPLES.filter((s) => ['form', 'scan', 'contract', 'annotated'].includes(s.id));
+  const generated = SAMPLES.filter((s) => s.example);
   return (
     <section aria-labelledby="gallery-title" className="py-20 sm:py-24">
       <div className="container-page">
@@ -109,10 +110,20 @@ function Gallery() {
           <SectionHead id="gallery-title" eyebrow="Showroom" title="Try it with real documents">
             Sample PDFs made for this site, each showing off something different. Open one in the viewer or the editor.
           </SectionHead>
-          <SeeAll to="/showroom">All {SAMPLES.length} samples</SeeAll>
+          <SeeAll to="/showroom">All {SAMPLES.length} documents</SeeAll>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {picks.map((s) => <SampleCard key={s.id} sample={s} />)}
+        </div>
+        <div className="mt-14">
+          <h3 className="text-xl font-bold tracking-tight text-ink">Made with the renderer</h3>
+          <p className="mt-2 max-w-2xl leading-7 text-muted">
+            Three documents written as code with <code className="font-mono text-[0.9375rem] text-ink">@inkvero/pdf-renderer</code>.
+            They are static files, rendered ahead of time.
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {generated.map((s) => <SampleCard key={s.id} sample={s} headingLevel={4} />)}
+          </div>
         </div>
       </div>
     </section>
