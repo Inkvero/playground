@@ -217,7 +217,7 @@ describe('editor page', () => {
     const demo = screen.getByRole('switch', { name: /Hand Download to onSave/ });
     expect(demo.getAttribute('aria-checked')).toBe('false');
     expect(screen.getByText(/Off: Download and Ctrl\/⌘ S save .*-edited\.pdf/)).toBeTruthy();
-    expect(screen.queryByRole('status')?.textContent ?? '').toBe('');
+    expect(screen.getByRole('status').textContent).toBe('');
     await user.click(screen.getByRole('tab', { name: 'Code' }));
     expect(document.querySelector('pre code')!.textContent).not.toContain('onSave');
   });
@@ -262,6 +262,24 @@ describe('editor page', () => {
     await user.click(screen.getByRole('switch', { name: /Hand Download to onSave/ }));
     expect(screen.getByRole('status').textContent).toBe('');
     expect(editorProps.mock.lastCall![0]).not.toHaveProperty('onSave', expect.anything());
+  });
+
+  it('drops the notice and the saved bytes when another document is opened', async () => {
+    const user = userEvent.setup();
+    renderAt('/editor?doc=report');
+    await screen.findByTestId('pdf-editor');
+    await user.click(screen.getByRole('button', { name: /^Developer$/ }));
+    await user.click(screen.getByRole('tab', { name: 'API' }));
+    await user.click(screen.getByRole('switch', { name: /Hand Download to onSave/ }));
+    const { onSave } = editorProps.mock.lastCall![0] as { onSave: (b: Uint8Array, n: string) => Promise<void> };
+    URL.createObjectURL = vi.fn(() => 'blob:test');
+    URL.revokeObjectURL = vi.fn();
+    await act(() => onSave(new Uint8Array(10), 'report-edited.pdf'));
+    expect(screen.getByRole('status').textContent).toContain('report-edited.pdf');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Document' }), 'Welcome to Inkvero');
+    expect(screen.getByRole('status').textContent).toBe('');
+    expect(screen.queryByRole('link', { name: /Save what onSave received/ })).toBeNull();
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:test');
   });
 
   it('shows onSave in the code only when the demo is on', async () => {
