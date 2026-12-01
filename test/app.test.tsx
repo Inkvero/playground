@@ -296,3 +296,33 @@ describe('features page', () => {
     expect(within(screen.getByRole('navigation', { name: 'Feature groups' })).getByRole('link', { name: 'Renderer' }).getAttribute('href')).toBe('#renderer');
   });
 });
+
+describe('developers page', () => {
+  it('shows the renderer\'s options and errors', async () => {
+    const { RENDERER_DOCS } = await import('../src/site');
+    renderAt('/developers?package=renderer');
+    const tab = await screen.findAllByRole('tab', { name: 'Renderer' });
+    expect(tab.every((t) => t.getAttribute('aria-selected') === 'true')).toBe(true);
+    const table = screen.getByRole('table', { name: 'Options of @inkvero/pdf-renderer' });
+    expect(within(table).getByRole('rowheader', { name: 'fonts' })).toBeTruthy();
+    expect(within(table).getByRole('rowheader', { name: 'timeoutMs' })).toBeTruthy();
+    expect(screen.getByText('MISSING_GLYPH')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /error codes/i }).getAttribute('href')).toBe(RENDERER_DOCS.errors);
+    expect(document.querySelector('#usage pre')!.textContent).toContain('render(');
+    expect(screen.queryByText('Imperative handle')).toBeNull();
+    expect(window.location.search).toBe('?package=renderer');
+  });
+
+  it('selects the viewer for an unknown package and still switches tabs', async () => {
+    const user = userEvent.setup();
+    renderAt('/developers?package=nope');
+    const tabs = await screen.findAllByRole('tab', { name: 'Viewer' });
+    expect(tabs[0]!.getAttribute('aria-selected')).toBe('true');
+    expect(window.location.search).toBe('?package=nope');
+    await user.click(screen.getAllByRole('tab', { name: 'Editor' })[0]!);
+    expect(screen.getAllByRole('tab', { name: 'Editor' })[0]!.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByText('Imperative handle')).toBeTruthy();
+    await user.click(screen.getAllByRole('tab', { name: 'Renderer' })[0]!);
+    expect(screen.queryByText('Imperative handle')).toBeNull();
+  });
+});
