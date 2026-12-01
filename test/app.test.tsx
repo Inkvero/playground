@@ -253,3 +253,31 @@ describe('renderer page', () => {
     expect(screen.getByRole('link', { name: 'All limits' }).getAttribute('href')).toBe(RENDERER_DOCS.limits);
   });
 });
+
+describe('header and footer', () => {
+  it('lists the renderer in the navigation', () => {
+    renderAt('/');
+    const nav = screen.getAllByRole('navigation', { name: 'Main' })[0]!;
+    expect(within(nav).getByRole('link', { name: 'Renderer' }).getAttribute('href')).toBe('/renderer');
+  });
+
+  it('lists the renderer in the mobile menu', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    expect(document.getElementById('mobile-nav')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    const nav = document.getElementById('mobile-nav')!;
+    expect(within(nav).getByRole('link', { name: 'Renderer' }).getAttribute('href')).toBe('/renderer');
+  });
+
+  it('links the renderer documentation from the footer', async () => {
+    const { RENDERER_DOCS, RENDERER_REPO_URL } = await import('../src/site');
+    renderAt('/');
+    expect(screen.getByRole('link', { name: 'Renderer README' }).getAttribute('href')).toBe(RENDERER_DOCS.readme);
+    expect(screen.getByRole('link', { name: 'Renderer limits' }).getAttribute('href')).toBe(RENDERER_DOCS.limits);
+    expect(screen.getByRole('link', { name: 'Renderer on GitHub' }).getAttribute('href')).toBe(RENDERER_REPO_URL);
+    const footer = document.querySelector('footer')!;
+    expect(within(footer).getByRole('link', { name: 'Renderer' }).getAttribute('href')).toBe('/renderer');
+    expect(footer.textContent).toContain('a Node library that writes PDF/A. The components run in the browser; files never leave the device.');
+  });
+});

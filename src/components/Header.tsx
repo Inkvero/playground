@@ -8,6 +8,7 @@ const NAV = [
   { to: '/showroom', label: 'Showroom' },
   { to: '/viewer', label: 'Viewer' },
   { to: '/editor', label: 'Editor' },
+  { to: '/renderer', label: 'Renderer' },
   { to: '/features', label: 'Features' },
   { to: '/developers', label: 'Developers' },
 ];
@@ -25,21 +26,24 @@ export function Header({ slim = false }: { slim?: boolean }) {
         <Link to="/" className="flex shrink-0 items-center rounded-lg" aria-label="Inkvero playground, home">
           <img src={logo} alt="" width={slim ? 104 : 120} height={slim ? 28 : 32} className={slim ? 'h-7 w-auto' : 'h-8 w-auto'} />
         </Link>
-        <span className="hidden rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-ink sm:inline">playground</span>
+        <span className="hidden rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-ink lg:inline">playground</span>
         <nav aria-label="Main" className="ml-auto hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0 lg:gap-1">
             {NAV.map((n) => (
               <li key={n.to}>
                 <Link
                   to={n.to}
-                  className="rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-muted transition-colors hover:bg-surface hover:text-ink aria-[current=page]:bg-brand-mist aria-[current=page]:text-brand-ink"
+                  className="rounded-lg px-2 py-2 text-sm font-medium text-muted transition-colors lg:px-3 lg:text-[0.9375rem] hover:bg-surface hover:text-ink aria-[current=page]:bg-brand-mist aria-[current=page]:text-brand-ink"
                 >
                   {n.label}
+                  {n.to === '/renderer' && (
+                    <span aria-hidden="true" className="ml-1.5 hidden rounded-full bg-accent-soft px-1.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-accent-ink lg:inline">new</span>
+                  )}
                 </Link>
               </li>
             ))}
             <li>
-              <a href={REPO_URL} className="ml-1 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-muted hover:bg-surface hover:text-ink">
+              <a href={REPO_URL} className="ml-1 inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm lg:px-3 lg:text-[0.9375rem] font-medium text-muted hover:bg-surface hover:text-ink">
                 <Github width={18} height={18} />
                 GitHub
               </a>

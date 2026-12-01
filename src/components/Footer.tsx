@@ -1,6 +1,6 @@
 import logo from '../assets/brand/inkvero-logo.svg';
 import { Link } from '../lib/router';
-import { DOCS, PLAYGROUND_REPO_URL, REPO_URL } from '../site';
+import { DOCS, PLAYGROUND_REPO_URL, RENDERER_DOCS, RENDERER_REPO_URL, REPO_URL } from '../site';
 
 const columns: { title: string; links: { label: string; href: string; internal?: boolean }[] }[] = [
   {
@@ -9,6 +9,7 @@ const columns: { title: string; links: { label: string; href: string; internal?:
       { label: 'Showroom', href: '/showroom', internal: true },
       { label: 'Viewer', href: '/viewer', internal: true },
       { label: 'Editor', href: '/editor', internal: true },
+      { label: 'Renderer', href: '/renderer', internal: true },
       { label: 'Features', href: '/features', internal: true },
     ],
   },
@@ -19,12 +20,15 @@ const columns: { title: string; links: { label: string; href: string; internal?:
       { label: 'Viewer README', href: DOCS.viewerReadme },
       { label: 'Editor README', href: DOCS.editorReadme },
       { label: 'Known limits', href: DOCS.knownLimits },
+      { label: 'Renderer README', href: RENDERER_DOCS.readme },
+      { label: 'Renderer limits', href: RENDERER_DOCS.limits },
     ],
   },
   {
     title: 'Project',
     links: [
       { label: 'GitHub', href: REPO_URL },
+      { label: 'Renderer on GitHub', href: RENDERER_REPO_URL },
       { label: 'Report an issue', href: DOCS.issues },
       { label: 'Security', href: DOCS.security },
       { label: 'Brand', href: DOCS.brand },
@@ -39,7 +43,7 @@ export function Footer() {
         <div className="max-w-xs">
           <img src={logo} alt="Inkvero" width={130} height={35} className="h-9 w-auto" />
           <p className="mt-4 text-sm leading-6 text-muted">
-            Open-source PDF viewer and editor for React. Everything happens in the browser; files never leave the device.
+            Open-source PDF viewer and editor for React, and a Node library that writes PDF/A. The components run in the browser; files never leave the device.
           </p>
         </div>
         {columns.map((c) => (
