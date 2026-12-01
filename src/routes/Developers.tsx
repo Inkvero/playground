@@ -1,9 +1,10 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { editor as editorDocs, viewer as viewerDocs } from 'virtual:inkvero-docs';
 import { CodeBlock } from '../components/CodeBlock';
 import { Info } from '../components/icons';
+import { Md } from '../components/Md';
 import { Tabs } from '../components/Tabs';
-import { inlineTokens, type PackageDocs } from '../lib/readme';
+import type { PackageDocs } from '../lib/readme';
 import { tabPanelProps } from '../lib/tabs';
 import { DOCS, REPO_URL } from '../site';
 
@@ -11,26 +12,6 @@ const README_BASE = {
   viewer: `${REPO_URL}/blob/main/packages/pdf-viewer/`,
   editor: `${REPO_URL}/blob/main/packages/pdf-editor/`,
 };
-
-/** Inline markdown from a README (code, bold, links) as React nodes. */
-function Md({ text, base }: { text: string; base: string }) {
-  return (
-    <>
-      {inlineTokens(text, base).map((t, i) => {
-        switch (t.kind) {
-          case 'code':
-            return <code key={i} className="rounded bg-surface px-1 py-0.5 font-mono text-[0.8125rem] text-ink">{t.text}</code>;
-          case 'strong':
-            return <strong key={i} className="font-semibold text-ink">{t.text}</strong>;
-          case 'link':
-            return <a key={i} className="link" href={t.href}>{t.text}</a>;
-          default:
-            return <Fragment key={i}>{t.text}</Fragment>;
-        }
-      })}
-    </>
-  );
-}
 
 function PropsTable({ docs, base }: { docs: PackageDocs; base: string }) {
   return (

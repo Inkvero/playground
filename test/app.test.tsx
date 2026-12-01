@@ -180,3 +180,50 @@ describe('editor page', () => {
     expect((screen.getByRole('link', { name: /Save what onSave received/ })).getAttribute('download')).toBe('welcome.pdf');
   });
 });
+
+describe('renderer page', () => {
+  it('shows the letter by default', async () => {
+    renderAt('/renderer');
+    expect((await screen.findByTestId('pdf-viewer')).getAttribute('data-file')).toBe('/samples/rendered-letter.pdf');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Generate PDFs from code');
+    expect(document.title).toBe('PDF renderer · Inkvero');
+    expect(screen.getByRole('link', { name: 'Open in the editor' }).getAttribute('href')).toBe('/editor?doc=rendered-letter');
+    expect(screen.getByRole('link', { name: 'Download PDF' }).getAttribute('download')).toBe('rendered-letter.pdf');
+  });
+
+  it('shows the code and the result of an example', async () => {
+    const user = userEvent.setup();
+    const { RENDERED } = await import('../src/lib/rendered');
+    renderAt('/renderer?example=invoice');
+    await screen.findByTestId('pdf-viewer');
+    expect(document.querySelector('pre code')!.textContent).toContain('export function invoice()');
+    await user.click(screen.getByRole('tab', { name: 'Result' }));
+    const panel = screen.getByRole('tabpanel');
+    expect(within(panel).getByText(RENDERED.examples[1]!.sha256)).toBeTruthy();
+    expect(within(panel).getByText('3')).toBeTruthy();
+    expect(within(panel).getByText(RENDERED.renderer)).toBeTruthy();
+  });
+
+  it('falls back to the letter for an unknown example', async () => {
+    renderAt('/renderer?example=nope');
+    expect((await screen.findByTestId('pdf-viewer')).getAttribute('data-file')).toBe('/samples/rendered-letter.pdf');
+    expect(window.location.search).toBe('?example=nope');
+  });
+
+  it('switches examples with the picker', async () => {
+    const user = userEvent.setup();
+    renderAt('/renderer');
+    await screen.findByTestId('pdf-viewer');
+    await user.selectOptions(screen.getByLabelText('Example'), 'Form with checkboxes');
+    expect(window.location.search).toBe('?example=form');
+    expect(screen.getByTestId('pdf-viewer').getAttribute('data-file')).toBe('/samples/rendered-form.pdf');
+  });
+
+  it('shows install and limits from the README', async () => {
+    const { RENDERER_DOCS } = await import('../src/site');
+    renderAt('/renderer');
+    await screen.findByTestId('pdf-viewer');
+    expect(screen.getByText('npm install @inkvero/pdf-renderer')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'All limits' }).getAttribute('href')).toBe(RENDERER_DOCS.limits);
+  });
+});

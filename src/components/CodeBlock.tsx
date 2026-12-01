@@ -24,14 +24,14 @@ export function CopyButton({ text, label = 'Copy', className = '' }: { text: str
 }
 
 /** A dark code block with a title bar and a copy button. */
-export function CodeBlock({ code, title, className = '' }: { code: string; title?: string; className?: string }) {
+export function CodeBlock({ code, title, className = '', scroll = false }: { code: string; title?: string; className?: string; scroll?: boolean }) {
   return (
     <div className={`overflow-hidden rounded-2xl bg-navy shadow-soft ring-1 ring-navy/5 ${className}`}>
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2">
         <span className="truncate font-mono text-xs text-slate-400">{title ?? ''}</span>
         <CopyButton text={code} />
       </div>
-      <pre className="overflow-x-auto px-4 py-4 text-[0.8125rem] leading-6 text-slate-100" tabIndex={0}>
+      <pre className={`overflow-x-auto px-4 py-4 text-[0.8125rem] leading-6 text-slate-100${scroll ? ' max-h-[34rem] overflow-y-auto' : ''}`} tabIndex={0}>
         <code className="font-mono">{code}</code>
       </pre>
     </div>
