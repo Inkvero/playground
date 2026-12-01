@@ -1,15 +1,15 @@
 import { lazy, Suspense, useState, type ReactNode } from 'react';
-import { editor as editorDocs, viewer as viewerDocs } from 'virtual:inkvero-docs';
+import { editor as editorDocs, renderer as rendererDocs, viewer as viewerDocs } from 'virtual:inkvero-docs';
 import icon from '../assets/brand/inkvero-icon.svg';
 import { CodeBlock } from '../components/CodeBlock';
-import { ArrowRight, Eye, FeatureIcon, Github, Lock, Pen, Shield } from '../components/icons';
+import { ArrowRight, Code, Eye, FeatureIcon, Github, Lock, Pen, Shield } from '../components/icons';
 import { SampleCard, SeeAll } from '../components/SampleCard';
 import { Tabs } from '../components/Tabs';
 import { tabPanelProps } from '../lib/tabs';
 import { FEATURE_GROUPS } from '../lib/features';
 import { Link } from '../lib/router';
 import { SAMPLES } from '../lib/samples';
-import { DOCS, REPO_URL } from '../site';
+import { DOCS, RENDERER_DOCS, REPO_URL } from '../site';
 
 const HeroViewer = lazy(() => import('../components/HeroViewer'));
 
@@ -17,6 +17,7 @@ export function Home() {
   return (
     <>
       <Hero />
+      <Libraries />
       <Gallery />
       <FeatureGrid />
       <UseIt />
@@ -32,14 +33,14 @@ function Hero() {
         <div>
           <div className="flex items-center gap-3">
             <img src={icon} alt="" width={48} height={48} className="h-12 w-12 drop-shadow-[0_8px_16px_rgb(104_70_229/0.35)]" />
-            <span className="rounded-full border border-brand/20 bg-white/80 px-3 py-1 text-xs font-semibold text-brand-ink">Apache-2.0 · React 18+</span>
+            <span className="rounded-full border border-brand/20 bg-white/80 px-3 py-1 text-xs font-semibold text-brand-ink">Apache-2.0 · React 18+ · Node 22+</span>
           </div>
           <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
-            Open-source PDF <span className="gradient-text">viewer and editor</span>
+            Open-source PDF tools: <span className="gradient-text">view, edit, generate</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
-            Two React components for reading and editing PDFs. Everything happens in the browser: your files never leave
-            your device.
+            Two React components for reading and editing PDFs in the browser, and a Node library that writes them. The
+            browser components never upload your files: they stay on your device.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link to="/editor" className="btn btn-primary">
@@ -48,12 +49,15 @@ function Hero() {
             <Link to="/viewer" className="btn btn-secondary">
               <Eye width={18} height={18} /> Try the viewer
             </Link>
+            <Link to="/renderer" className="btn btn-secondary">
+              <Code width={18} height={18} /> See generated documents
+            </Link>
             <a href={REPO_URL} className="btn btn-ghost">
               <Github width={18} height={18} /> GitHub
             </a>
           </div>
           <ul className="mt-8 grid max-w-lg grid-cols-1 gap-2.5 text-[0.9375rem] text-muted sm:grid-cols-2">
-            {['No uploads, no server', 'Forms, redaction, OCR', 'Edit the document’s own text', 'Signatures and passwords'].map((t) => (
+            {['No uploads, no server', 'Forms, redaction, OCR', 'Edit the document’s own text', 'Tagged PDF/A-2a from code'].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span className="grid h-5 w-5 place-items-center rounded-full bg-brand-soft text-brand-deep">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
@@ -97,6 +101,60 @@ function SectionHead({ eyebrow, title, children, id }: { eyebrow: string; title:
       <h2 id={id} className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{title}</h2>
       {children && <p className="mt-3 text-lg leading-8 text-muted">{children}</p>}
     </div>
+  );
+}
+
+function Libraries() {
+  const libs = [
+    {
+      name: '@inkvero/pdf-viewer',
+      text: 'Read-only and small: pages, zoom, thumbnails, bookmarks, comments, search, print.',
+      tags: ['React', 'browser'],
+      to: '/viewer',
+      cta: 'Try the viewer',
+    },
+    {
+      name: '@inkvero/pdf-editor',
+      text: 'The full editor: text, pages, forms, redaction, OCR, signatures.',
+      tags: ['React', 'browser'],
+      to: '/editor',
+      cta: 'Try the editor',
+    },
+    {
+      name: '@inkvero/pdf-renderer',
+      text: 'Lays out letters, invoices and forms from a document tree and writes tagged PDF/A-2a. Same input, same bytes.',
+      tags: ['Node', 'server or build step'],
+      to: '/renderer',
+      cta: 'See what it makes',
+      accent: true,
+    },
+  ];
+  return (
+    <section aria-labelledby="libraries-title" className="py-20 sm:py-24">
+      <div className="container-page">
+        <SectionHead id="libraries-title" eyebrow="The libraries" title="Three packages for PDFs">
+          Two React components that run in the browser, and a Node library that generates documents.
+        </SectionHead>
+        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {libs.map((l) => (
+            <li key={l.name} className="flex">
+              <article className={`card flex w-full flex-col p-6 ${l.accent ? 'border-accent' : ''}`}>
+                <h3 className="break-words font-mono text-base font-semibold text-ink">{l.name}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-6 text-muted">{l.text}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tags">
+                  {l.tags.map((t, i) => (
+                    <li key={t} className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${i === 0 ? (l.accent ? 'bg-accent-soft text-accent-ink' : 'bg-brand-soft text-brand-ink') : 'bg-surface text-muted'}`}>{t}</li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                  <Link to={l.to} className="btn btn-secondary btn-sm">{l.cta} <ArrowRight width={16} height={16} /></Link>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -162,24 +220,25 @@ function FeatureGrid() {
 }
 
 function UseIt() {
-  const [pkg, setPkg] = useState<'viewer' | 'editor'>('viewer');
-  const docs = pkg === 'viewer' ? viewerDocs : editorDocs;
+  const [pkg, setPkg] = useState<'viewer' | 'editor' | 'renderer'>('viewer');
   return (
     <section aria-labelledby="use-title" className="py-20 sm:py-24">
       <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
         <div>
-          <SectionHead id="use-title" eyebrow="Use it in your app" title="Two packages, one line each" />
+          <SectionHead id="use-title" eyebrow="Use it in your app" title="Three packages, a few lines each" />
           <p className="mt-4 text-lg leading-8 text-muted">
             <strong className="font-semibold text-ink">@inkvero/pdf-viewer</strong> is small and read-only.{' '}
             <strong className="font-semibold text-ink">@inkvero/pdf-editor</strong> is the full editor. Both fill the element
-            you put them in, and both load their pdf.js worker, fonts and OCR files from your own site.
+            you put them in, and both load their pdf.js worker, fonts and OCR files from your own site.{' '}
+            <strong className="font-semibold text-ink">@inkvero/pdf-renderer</strong> is a Node library: it writes tagged
+            PDF/A-2a files from a document tree.
           </p>
           <p className="mt-4 text-[0.9375rem] leading-7 text-muted">
-            The snippets are taken from the package READMEs when this site is built.
+            The snippets are taken from the package READMEs.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/developers" className="btn btn-secondary">Developer guide <ArrowRight width={16} height={16} /></Link>
-            <a href={pkg === 'viewer' ? DOCS.viewerReadme : DOCS.editorReadme} className="btn btn-ghost">README</a>
+            <a href={pkg === 'viewer' ? DOCS.viewerReadme : pkg === 'editor' ? DOCS.editorReadme : RENDERER_DOCS.readme} className="btn btn-ghost">README</a>
           </div>
         </div>
         <div className="min-w-0">
@@ -187,13 +246,22 @@ function UseIt() {
             idBase="use"
             label="Package"
             value={pkg}
-            onChange={(v) => setPkg(v as 'viewer' | 'editor')}
-            tabs={[{ id: 'viewer', label: '@inkvero/pdf-viewer' }, { id: 'editor', label: '@inkvero/pdf-editor' }]}
+            onChange={(v) => setPkg(v as 'viewer' | 'editor' | 'renderer')}
+            tabs={[{ id: 'viewer', label: '@inkvero/pdf-viewer' }, { id: 'editor', label: '@inkvero/pdf-editor' }, { id: 'renderer', label: '@inkvero/pdf-renderer' }]}
           />
           <div {...tabPanelProps('use', pkg)} className="mt-4 space-y-4 rounded-2xl outline-offset-4">
-            <CodeBlock title="1. Install" code={docs.install} />
-            <CodeBlock title="2. Copy the runtime files" code={docs.assets} />
-            <CodeBlock title="3. Use it" code={docs.usage} />
+            {pkg === 'renderer' ? (
+              <>
+                <CodeBlock title="1. Install" code={rendererDocs.install} />
+                <CodeBlock title="2. Render a document" code={rendererDocs.example} />
+              </>
+            ) : (
+              <>
+                <CodeBlock title="1. Install" code={(pkg === 'viewer' ? viewerDocs : editorDocs).install} />
+                <CodeBlock title="2. Copy the runtime files" code={(pkg === 'viewer' ? viewerDocs : editorDocs).assets} />
+                <CodeBlock title="3. Use it" code={(pkg === 'viewer' ? viewerDocs : editorDocs).usage} />
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -211,7 +279,7 @@ function Privacy() {
     {
       icon: <Shield width={20} height={20} />,
       title: 'No uploads, no tracking',
-      text: 'This site has no analytics, no cookies and no third-party scripts or fonts. Its security policy only lets the page talk to its own origin.',
+      text: 'This site has no analytics, no cookies and no third-party scripts or fonts. Its security policy only lets the page talk to its own origin. The generated documents are static files, rendered ahead of time by a script in this site’s repository; nothing is rendered on a server.',
     },
     {
       icon: <FeatureIcon name="bookmark" />,
@@ -232,7 +300,7 @@ function Privacy() {
           <div className="max-w-2xl">
             <p className="text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-accent">Privacy</p>
             <h2 id="privacy-title" className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Your files stay on your device</h2>
-            <p className="mt-3 text-lg leading-8 text-slate-300">Inkvero is built to work without a server, and this site is built the same way.</p>
+            <p className="mt-3 text-lg leading-8 text-slate-300">The viewer and the editor are built to work without a server, and this site is built the same way.</p>
           </div>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {points.map((p) => (

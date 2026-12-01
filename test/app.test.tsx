@@ -48,10 +48,24 @@ beforeEach(() => {
 describe('routing', () => {
   it('renders the home page with a live viewer of the welcome brochure', async () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Open-source PDF viewer and editor');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Open-source PDF tools');
     expect((await screen.findByTestId('pdf-viewer')).getAttribute('data-file')).toBe('/samples/welcome.pdf');
     expect(document.title).toBe('Inkvero: open-source PDF viewer and editor for React');
     expect(screen.queryByTestId('pdf-editor')).toBeNull();
+  });
+
+  it('presents three libraries on the home page', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Open-source PDF tools: view, edit, generate');
+    for (const name of ['@inkvero/pdf-viewer', '@inkvero/pdf-editor', '@inkvero/pdf-renderer']) {
+      expect(screen.getByRole('heading', { level: 3, name })).toBeTruthy();
+    }
+    expect(screen.getByRole('link', { name: 'See generated documents' }).getAttribute('href')).toBe('/renderer');
+    await user.click(within(screen.getByRole('tablist', { name: 'Package' })).getByRole('tab', { name: '@inkvero/pdf-renderer' }));
+    expect(screen.getByRole('tabpanel').textContent).toContain('npm install @inkvero/pdf-renderer');
+    const privacy = screen.getByRole('heading', { level: 2, name: 'Your files stay on your device' }).closest('section')!;
+    expect(privacy.textContent).toContain('static files');
   });
 
   it('navigates with links without reloading and updates the title', async () => {
