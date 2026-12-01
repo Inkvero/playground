@@ -29,6 +29,18 @@ npm run samples
 
 The registry in `src/lib/samples.ts` (titles, page counts, what to try) must match; `npm test` checks it.
 
+The three `rendered-*.pdf` files there (a letter, an invoice and a form) are different: they are rendered ahead of
+time by a script in this repository, from the example documents in `examples/`, with the pinned
+`@inkvero/pdf-renderer`. The script also writes `src/generated/rendered.json`, which the site reads. To change
+them, edit the examples and run:
+
+```sh
+npm run examples
+```
+
+Use an official Node build (for example from nvm), so the output does not depend on the build. After updating
+`@inkvero/pdf-renderer`, run `npm run examples`; `npm test` fails until you do.
+
 ## Local development
 
 Node 22.18 or later (CI uses the version in `.nvmrc`).

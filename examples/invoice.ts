@@ -1,5 +1,6 @@
 // Copyright 2026 The Inkvero Authors
 // SPDX-License-Identifier: Apache-2.0
+// Adapted from the examples of @inkvero/pdf-renderer.
 
 // A three-page invoice from a (made-up) property manager: a table of a year of caretaking work that runs
 // over three pages with its header row repeated, the totals and a payment box with a QR code for a

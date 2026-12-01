@@ -1,5 +1,6 @@
 // Copyright 2026 The Inkvero Authors
 // SPDX-License-Identifier: Apache-2.0
+// Adapted from the examples of @inkvero/pdf-renderer.
 
 // A two-page letter from a (made-up) property manager: an address window for a window envelope, a facts
 // table, a QR code and, on its own page, a short summary in English. Sender, people, addresses and amounts

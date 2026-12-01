@@ -1,5 +1,6 @@
 // Copyright 2026 The Inkvero Authors
 // SPDX-License-Identifier: Apache-2.0
+// Adapted from the examples of @inkvero/pdf-renderer.
 
 // A one-page form to print and fill in by hand: labelled lines to write on, checkboxes, a boxed area for
 // the office and two signature lines side by side. The sender is made up.

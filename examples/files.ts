@@ -1,5 +1,6 @@
 // Copyright 2026 The Inkvero Authors
 // SPDX-License-Identifier: Apache-2.0
+// Adapted from the examples of @inkvero/pdf-renderer.
 
 // Reading files is the application's part: the renderer takes fonts and pictures as bytes and never opens a
 // file itself. These helpers load what the examples use.
