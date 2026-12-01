@@ -22,3 +22,15 @@ export const DOCS = {
   license: repoDoc('LICENSE'),
   issues: `${REPO_URL}/issues`,
 } as const;
+
+export const RENDERER_REPO_URL = 'https://github.com/Inkvero/pdf-renderer';
+/** A file or folder in the renderer repository (main branch). */
+export const rendererDoc = (path: string) => `${RENDERER_REPO_URL}/blob/main/${path}`;
+
+export const RENDERER_DOCS = {
+  readme: rendererDoc('README.md'),
+  render: rendererDoc('docs/render.md'),
+  documentTree: rendererDoc('docs/document-tree.md'),
+  limits: rendererDoc('docs/limits.md'),
+  errors: rendererDoc('docs/limits.md#errors'),
+} as const;

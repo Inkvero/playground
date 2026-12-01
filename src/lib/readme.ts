@@ -130,6 +130,68 @@ export function parseReadme(md: string): PackageDocs {
   };
 }
 
+/** The top-level `- ` items of a piece of markdown, trimmed. */
+export function bullets(md: string): string[] {
+  return md
+    .split('\n')
+    .filter((l) => l.startsWith('- '))
+    .map((l) => l.slice(2).trim());
+}
+
+export interface RendererDocs {
+  /** Package name from the first heading, e.g. "@inkvero/pdf-renderer". */
+  name: string;
+  intro: string;
+  install: string;
+  example: string;
+  options: { name: string; description: string }[];
+  does: string[];
+  doesNot: string[];
+  /** The error codes of the Errors section, in the order the README names them. */
+  errors: string[];
+  limits: { name: string; default: string }[];
+}
+
+/** Parse the README of the renderer package. Throws when a part the site relies on is missing. */
+export function parseRendererReadme(md: string): RendererDocs {
+  const secs = sections(md);
+  const title = secs.find((s) => s.level === 1);
+  if (!title) throw new Error('README: no title');
+  const name = stripTicks(title.title);
+  const need = (re: RegExp, what: string) => {
+    const s = find(secs, re);
+    if (!s) throw new Error(`README of ${name}: no "${what}" section`);
+    return s;
+  };
+  const firstCode = (s: Section, what: string, lang?: RegExp) => {
+    const b = codeBlocks(s.body).find((c) => !lang || lang.test(c.lang));
+    if (!b) throw new Error(`README of ${name}: no code in "${what}"`);
+    return b.code;
+  };
+  const install = need(/^Install$/i, 'Install');
+  const example = need(/^Example$/i, 'Example');
+  const options = need(/^Options$/i, 'Options');
+  const does = need(/^What it does$/i, 'What it does');
+  const doesNot = need(/^What it does not do$/i, 'What it does not do');
+  const errors = need(/^Errors$/i, 'Errors');
+  const limits = need(/^Limits$/i, 'Limits');
+  const optionRows = firstTable(options.body).map(([n = '', description = '']) => ({ name: stripTicks(n), description }));
+  if (!optionRows.length) throw new Error(`README of ${name}: empty options table`);
+  const codes = [...new Set([...errors.body.matchAll(/`([A-Z][A-Z_]+)`/g)].map((m) => m[1]!))];
+  if (!codes.length) throw new Error(`README of ${name}: no error codes`);
+  return {
+    name,
+    intro: title.body.trim().split(/\n\s*\n/)[0]!.replace(/\n/g, ' '),
+    install: firstCode(install, 'Install'),
+    example: firstCode(example, 'Example', /^(js|ts|mjs)$/),
+    options: optionRows,
+    does: bullets(does.body),
+    doesNot: bullets(doesNot.body),
+    errors: codes,
+    limits: firstTable(limits.body).map(([n = '', def = '']) => ({ name: stripTicks(n), default: def })),
+  };
+}
+
 export type InlineToken =
   | { kind: 'text'; text: string }
   | { kind: 'code'; text: string }

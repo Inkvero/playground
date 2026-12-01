@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { assetsKey } from '../scripts/assets-key.mjs';
-import { parseReadme } from '../src/lib/readme';
+import { parseReadme, parseRendererReadme } from '../src/lib/readme';
 import { NOT_FOUND, ROUTES, type RouteMeta } from '../src/routes/meta';
 import { SITE_NAME, SITE_ORIGIN } from '../src/site';
 
@@ -71,7 +71,8 @@ export function sitePlugin(): Plugin {
       if (id !== RESOLVED) return null;
       const viewer = parseReadme(readmeOf('@inkvero/pdf-viewer'));
       const editor = parseReadme(readmeOf('@inkvero/pdf-editor'));
-      return `export const viewer = ${JSON.stringify(viewer)};\nexport const editor = ${JSON.stringify(editor)};\n`;
+      const renderer = parseRendererReadme(readmeOf('@inkvero/pdf-renderer'));
+      return `export const viewer = ${JSON.stringify(viewer)};\nexport const editor = ${JSON.stringify(editor)};\nexport const renderer = ${JSON.stringify(renderer)};\n`;
     },
     // dev and build: the home page's tags in index.html (the app updates them on navigation)
     transformIndexHtml: (html) => withHead(html, ROUTES[0]!),

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { headTags, robots, sitemap } from '../build/site-plugin';
 import { NOT_FOUND, ROUTES, routeMeta } from '../src/routes/meta';
-import { SITE_ORIGIN } from '../src/site';
+import { REPO_URL, RENDERER_DOCS, SITE_ORIGIN } from '../src/site';
 
 describe('route metadata', () => {
   it('finds routes, ignores a trailing slash and falls back to the 404 page', () => {
@@ -30,5 +30,10 @@ describe('route metadata', () => {
     for (const r of ROUTES) expect(xml).toContain(`<loc>${SITE_ORIGIN}${r.path}</loc>`);
     expect(xml).not.toContain('/404');
     expect(robots()).toBe(`User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
+  });
+
+  it('links the renderer docs and leaves the library repository link alone', () => {
+    expect(RENDERER_DOCS.limits).toBe('https://github.com/Inkvero/pdf-renderer/blob/main/docs/limits.md');
+    expect(REPO_URL).toBe('https://github.com/Inkvero/inkvero');
   });
 });

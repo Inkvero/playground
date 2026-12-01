@@ -6,4 +6,5 @@ declare const __INKVERO_ASSETS__: string;
 declare module 'virtual:inkvero-docs' {
   export const viewer: import('./lib/readme').PackageDocs;
   export const editor: import('./lib/readme').PackageDocs;
+  export const renderer: import('./lib/readme').RendererDocs;
 }
