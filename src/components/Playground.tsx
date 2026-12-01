@@ -19,9 +19,16 @@ export function DocPicker({ value, onSample }: { value: DocChoice; onSample: (id
         value={value.kind === 'sample' ? value.id : '__file'}
         onChange={(e) => onSample(e.target.value as SampleId)}
       >
-        {SAMPLES.map((s) => (
-          <option key={s.id} value={s.id}>{s.title}</option>
-        ))}
+        <optgroup label="Samples">
+          {SAMPLES.filter((s) => !s.example).map((s) => (
+            <option key={s.id} value={s.id}>{s.title}</option>
+          ))}
+        </optgroup>
+        <optgroup label="Made with the renderer">
+          {SAMPLES.filter((s) => s.example).map((s) => (
+            <option key={s.id} value={s.id}>{s.title}</option>
+          ))}
+        </optgroup>
         {value.kind === 'file' && <option value="__file" disabled>Your file: {value.file.name}</option>}
       </select>
     </div>

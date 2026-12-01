@@ -106,6 +106,16 @@ describe('viewer page', () => {
     expect(within(log).getByText('5')).toBeTruthy();
   });
 
+  it("offers the generated documents in the viewer's picker", async () => {
+    const user = userEvent.setup();
+    renderAt('/viewer');
+    await screen.findByTestId('pdf-viewer');
+    const group = screen.getByRole('group', { name: 'Made with the renderer' });
+    expect(within(group).getByRole('option', { name: 'Letter with an address window' })).toBeTruthy();
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Document' }), 'Letter with an address window');
+    expect((await screen.findByTestId('pdf-viewer')).getAttribute('data-file')).toBe('/samples/rendered-letter.pdf');
+  });
+
   it('calls the handle and shows the result', async () => {
     const user = userEvent.setup();
     renderAt('/viewer');
