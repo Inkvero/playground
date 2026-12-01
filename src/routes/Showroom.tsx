@@ -45,7 +45,7 @@ export default function Showroom() {
               <a className="link" href={`${PLAYGROUND_REPO_URL}/blob/main/scripts/make-samples.mjs`}>the playground’s repository</a>;
               the renderer’s documents come from the{' '}
               <a className="link" href={`${PLAYGROUND_REPO_URL}/tree/main/examples`}>examples folder</a> and are static files, rendered
-              ahead of time.
+              ahead of time by a script in this repository.
               Your own PDFs work too: the viewer and the editor both have an “Open your own PDF” button, and the file stays in
               your browser.
             </p>

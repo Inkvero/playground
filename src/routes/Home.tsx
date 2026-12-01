@@ -57,7 +57,7 @@ function Hero() {
             </a>
           </div>
           <ul className="mt-8 grid max-w-lg grid-cols-1 gap-2.5 text-[0.9375rem] text-muted sm:grid-cols-2">
-            {['No uploads, no server', 'Forms, redaction, OCR', 'Edit the document’s own text', 'Tagged PDF/A-2a from code'].map((t) => (
+            {['Viewer and editor: no uploads, no server', 'Forms, redaction, OCR', 'Edit the document’s own text', 'Tagged PDF/A-2a from code'].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span className="grid h-5 w-5 place-items-center rounded-full bg-brand-soft text-brand-deep">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
@@ -132,7 +132,7 @@ function Libraries() {
   return (
     <section aria-labelledby="libraries-title" className="py-20 sm:py-24">
       <div className="container-page">
-        <SectionHead id="libraries-title" eyebrow="The libraries" title="Three packages for PDFs">
+        <SectionHead id="libraries-title" eyebrow="The libraries" title="One family, three jobs">
           Two React components that run in the browser, and a Node library that generates documents.
         </SectionHead>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
@@ -176,7 +176,7 @@ function Gallery() {
         <div className="mt-14">
           <h3 className="text-xl font-bold tracking-tight text-ink">Made with the renderer</h3>
           <p className="mt-2 max-w-2xl leading-7 text-muted">
-            Three documents written as code with <code className="font-mono text-[0.9375rem] text-ink">@inkvero/pdf-renderer</code>.
+            These {generated.length} documents are written as code with <code className="font-mono text-[0.9375rem] text-ink">@inkvero/pdf-renderer</code>.
             They are static files, rendered ahead of time.
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -234,7 +234,7 @@ function UseIt() {
             PDF/A-2a files from a document tree.
           </p>
           <p className="mt-4 text-[0.9375rem] leading-7 text-muted">
-            The snippets are taken from the package READMEs.
+            The snippets are taken from the package READMEs when this site is built.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/developers" className="btn btn-secondary">Developer guide <ArrowRight width={16} height={16} /></Link>

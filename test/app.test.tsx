@@ -62,8 +62,14 @@ describe('routing', () => {
       expect(screen.getByRole('heading', { level: 3, name })).toBeTruthy();
     }
     expect(screen.getByRole('link', { name: 'See generated documents' }).getAttribute('href')).toBe('/renderer');
+    for (const [name, href] of [['Try the viewer', '/viewer'], ['Try the editor', '/editor'], ['See what it makes', '/renderer']] as const) {
+      const card = within(screen.getByRole('heading', { level: 3, name: name === 'Try the viewer' ? '@inkvero/pdf-viewer' : name === 'Try the editor' ? '@inkvero/pdf-editor' : '@inkvero/pdf-renderer' }).closest('article')!);
+      expect(card.getByRole('link', { name }).getAttribute('href')).toBe(href);
+    }
+    expect(screen.getByRole('tablist', { name: 'Package' }).className).toContain('flex-wrap');
     await user.click(within(screen.getByRole('tablist', { name: 'Package' })).getByRole('tab', { name: '@inkvero/pdf-renderer' }));
     expect(screen.getByRole('tabpanel').textContent).toContain('npm install @inkvero/pdf-renderer');
+    expect(screen.getByRole('link', { name: 'README' }).getAttribute('href')).toBe('https://github.com/Inkvero/pdf-renderer/blob/main/README.md');
     const privacy = screen.getByRole('heading', { level: 2, name: 'Your files stay on your device' }).closest('section')!;
     expect(privacy.textContent).toContain('static files');
   });
