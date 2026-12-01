@@ -334,3 +334,18 @@ describe('developers page', () => {
     expect(screen.queryByText('Imperative handle')).toBeNull();
   });
 });
+
+describe('developers page parameter', () => {
+  it('follows the package parameter after a tab was picked', async () => {
+    const user = userEvent.setup();
+    const { useRouter } = await import('../src/lib/useRouter');
+    let go: (to: string) => void = () => {};
+    function Spy() { go = useRouter().navigate; return null; }
+    window.history.replaceState(null, '', '/developers?package=renderer');
+    render(<Router><Spy /><App /></Router>);
+    await user.click((await screen.findAllByRole('tab', { name: 'Editor' }))[0]!);
+    expect(screen.getAllByRole('tab', { name: 'Editor' })[0]!.getAttribute('aria-selected')).toBe('true');
+    act(() => go('/developers?package=viewer'));
+    expect(screen.getAllByRole('tab', { name: 'Viewer' })[0]!.getAttribute('aria-selected')).toBe('true');
+  });
+});

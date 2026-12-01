@@ -26,7 +26,7 @@ export function Header({ slim = false }: { slim?: boolean }) {
         <Link to="/" className="flex shrink-0 items-center rounded-lg" aria-label="Inkvero playground, home">
           <img src={logo} alt="" width={slim ? 104 : 120} height={slim ? 28 : 32} className={slim ? 'h-7 w-auto' : 'h-8 w-auto'} />
         </Link>
-        <span className="hidden rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-ink lg:inline">playground</span>
+        <span className="hidden sm:inline rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-ink md:hidden lg:inline">playground</span>
         <nav aria-label="Main" className="ml-auto hidden md:block">
           <ul className="flex items-center gap-0 lg:gap-1">
             {NAV.map((n) => (

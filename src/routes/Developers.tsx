@@ -106,8 +106,9 @@ const sections = [
 
 export default function Developers() {
   const param = useSearchParam('package');
-  const [picked, setPicked] = useState<Pkg | null>(null);
-  const pkg = picked ?? asPkg(param);
+  // A tab picked by hand holds only while the parameter it was picked under stays the same.
+  const [picked, setPicked] = useState<{ param: string | null; pkg: Pkg } | null>(null);
+  const pkg = picked && picked.param === param ? picked.pkg : asPkg(param);
   const docs = pkg === 'renderer' ? rendererDocs : pkg === 'editor' ? editorDocs : viewerDocs;
   const component = pkg === 'editor' ? editorDocs : viewerDocs;
   const base = README_BASE[pkg];
@@ -116,7 +117,7 @@ export default function Developers() {
       idBase={id}
       label="Package"
       value={pkg}
-      onChange={(v) => setPicked(asPkg(v))}
+      onChange={(v) => setPicked({ param, pkg: asPkg(v) })}
       tabs={[{ id: 'viewer', label: 'Viewer' }, { id: 'editor', label: 'Editor' }, { id: 'renderer', label: 'Renderer' }]}
     />
   );
@@ -252,8 +253,9 @@ export default function Developers() {
 
           <section id="theming" aria-labelledby="theming-title" className="scroll-mt-24">
             <h2 id="theming-title" className="text-2xl font-bold tracking-tight">Theming</h2>
+            <p className="mt-3 max-w-2xl leading-7 text-muted">This section is about the React components; the renderer has no stylesheet.</p>
             <p className="mt-3 max-w-2xl leading-7 text-muted">
-              This section is about the React components; the renderer has no stylesheet. The stylesheets style only elements inside the component’s root and have no global rules. Colours are CSS custom
+              The stylesheets style only elements inside the component’s root and have no global rules. Colours are CSS custom
               properties on that root (<code className="font-mono text-sm">.inkvero</code>), so a class on the component can change them.
               This site uses the brand purple this way.
             </p>
@@ -262,7 +264,7 @@ export default function Developers() {
 
           <section id="integration" aria-labelledby="integration-title" className="scroll-mt-24">
             <h2 id="integration-title" className="text-2xl font-bold tracking-tight">Integration notes</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-muted">These notes are about the React components. The renderer is a Node library; its limits are listed with its options above.</p>
+            <p className="mt-3 max-w-2xl leading-7 text-muted">These notes are about the React components. The renderer is a Node library; its options, error codes and limits are in its tab of the props section.</p>
             <ul className="mt-5 grid gap-4 md:grid-cols-2">
               {[
                 ['One editor per page', 'The editor keeps its document in one store per page, so only one <PdfEditor> can be mounted at a time. Viewers can be used alongside it, and several viewers on one page are fine.'],
