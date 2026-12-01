@@ -29,7 +29,7 @@ export function Home() {
 function Hero() {
   return (
     <section className="hero-glow relative overflow-hidden border-b border-line/70">
-      <div className="container-page grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:pb-20 lg:pt-16">
+      <div className="container-page grid grid-cols-[minmax(0,1fr)] items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:pb-20 lg:pt-16">
         <div>
           <div className="flex items-center gap-3">
             <img src={icon} alt="" width={48} height={48} className="h-12 w-12 drop-shadow-[0_8px_16px_rgb(104_70_229/0.35)]" />
