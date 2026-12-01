@@ -23,6 +23,28 @@ export default tseslint.config(
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {
+    files: ['examples/**/*.ts', 'scripts/**/*.ts'],
+    languageOptions: { globals: { ...globals.node } },
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@inkvero/pdf-renderer',
+              allowTypeImports: true,
+              message: 'Node only: the site shows rendered files, it does not render.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['*.config.js', 'scripts/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },

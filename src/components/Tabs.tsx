@@ -18,7 +18,7 @@ export function Tabs({ idBase: base, tabs, value, onChange, label, className = '
     refs.current[n]?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className={`inline-flex rounded-xl bg-surface p-1 ${className}`} onKeyDown={onKey}>
+    <div role="tablist" aria-label={label} className={`inline-flex max-w-full flex-wrap rounded-xl bg-surface p-1 ${className}`} onKeyDown={onKey}>
       {tabs.map((t, i) => (
         <button
           key={t.id}

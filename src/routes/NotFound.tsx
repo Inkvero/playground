@@ -11,6 +11,7 @@ export function NotFound() {
           <Link to="/" className="btn btn-primary">Home</Link>
           <Link to="/showroom" className="btn btn-secondary">Showroom</Link>
           <Link to="/editor" className="btn btn-secondary">Editor</Link>
+          <Link to="/renderer" className="btn btn-secondary">Renderer</Link>
         </div>
       </div>
     </section>

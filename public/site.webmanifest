@@ -1,7 +1,7 @@
 {
   "name": "Inkvero playground",
   "short_name": "Inkvero",
-  "description": "Open-source PDF viewer and editor for React. Everything happens in the browser.",
+  "description": "Open-source PDF viewer and editor for React, and a Node library that writes tagged PDF/A-2a.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

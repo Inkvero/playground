@@ -15,13 +15,20 @@ export function DocPicker({ value, onSample }: { value: DocChoice; onSample: (id
       <label htmlFor={id} className="hidden text-sm font-medium text-muted sm:block">Document</label>
       <select
         id={id}
-        className="field min-w-0 max-w-[15rem] py-1.5 pr-8 text-sm font-medium"
+        className="field min-w-0 max-w-[18rem] py-1.5 pr-8 text-sm font-medium"
         value={value.kind === 'sample' ? value.id : '__file'}
         onChange={(e) => onSample(e.target.value as SampleId)}
       >
-        {SAMPLES.map((s) => (
-          <option key={s.id} value={s.id}>{s.title}</option>
-        ))}
+        <optgroup label="Samples">
+          {SAMPLES.filter((s) => !s.example).map((s) => (
+            <option key={s.id} value={s.id}>{s.title}</option>
+          ))}
+        </optgroup>
+        <optgroup label="Made with the renderer">
+          {SAMPLES.filter((s) => s.example).map((s) => (
+            <option key={s.id} value={s.id}>{s.title}</option>
+          ))}
+        </optgroup>
         {value.kind === 'file' && <option value="__file" disabled>Your file: {value.file.name}</option>}
       </select>
     </div>

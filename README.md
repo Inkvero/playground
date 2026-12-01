@@ -1,19 +1,22 @@
 # Inkvero playground
 
-The showroom for [Inkvero](https://github.com/Inkvero/inkvero), the open-source PDF viewer and PDF editor for React:
-try both components live with sample documents or your own PDF. Everything runs in the browser. Files you open
-never leave your device: there is no backend, no analytics, no cookies, and nothing is loaded from other origins.
+The showroom for [Inkvero](https://github.com/Inkvero/inkvero), the open-source PDF viewer and PDF editor for React, and
+the PDF renderer, a Node library that writes tagged PDF/A-2a. Try the two components live with sample documents or
+your own PDF; the renderer's documents are shown next to the code that made them. The components run in the browser,
+and files you open in them never leave your device: there is no backend, no analytics, no cookies, and nothing is
+loaded from other origins.
 
 ## What it shows
 
 | Route | |
 | --- | --- |
-| `/` | A live `<PdfViewer>` in the hero, a few samples, the feature groups, install and usage snippets for both packages, and how the site handles privacy. |
-| `/showroom` | Every sample PDF with a rendered first page, what it demonstrates, and View / Edit buttons. |
+| `/` | A live `<PdfViewer>` in the hero, a few samples, the feature groups, install and usage snippets for the packages, and how the site handles privacy. |
+| `/showroom` | Every sample PDF with a rendered first page, what it demonstrates, and View / Edit buttons. A second group, "Made with the renderer", holds the letter, the invoice and the form, each with a "See the code" link. |
 | `/viewer` | `<PdfViewer>` at full height with a sample picker and "Open your own PDF" (button or drag and drop). A developer panel calls the imperative handle, logs `onDocumentLoad` / `onPageChange` / `onError`, sets the props, and shows the JSX for the current configuration. |
 | `/editor` | `<PdfEditor>` at full height with a "Try this" guide for the open sample, feature switches (`features={…}`), `getPdf()`, an `onSave` demo, an event log and the JSX. The editor is mounted on this route only (one editor per page). |
-| `/features` | The capability list, grouped, with notes on the limits of redaction, passwords and signatures. |
-| `/developers` | Install, runtime files, usage, the props tables and handles, theming and integration notes. |
+| `/renderer` | Documents made with `@inkvero/pdf-renderer` (a letter, an invoice and a form) in the live viewer, next to the code that made them. |
+| `/features` | The capability list, grouped, with a section on the renderer and notes on the limits of redaction, passwords, signatures and generated PDF/A. |
+| `/developers` | Install, runtime files, usage, the props tables and handles, theming and integration notes, with a Renderer tab for the options and errors of `@inkvero/pdf-renderer`. |
 
 The install and usage snippets, props tables and handles are read from the READMEs of the installed packages when
 the site is built (`build/site-plugin.ts`, `src/lib/readme.ts`), so they always match the packages.
@@ -28,6 +31,20 @@ npm run samples
 ```
 
 The registry in `src/lib/samples.ts` (titles, page counts, what to try) must match; `npm test` checks it.
+
+The three `rendered-*.pdf` files there (a letter, an invoice and a form) are different: they are rendered ahead of
+time by a script in this repository, from the example documents in `examples/`, with the pinned
+`@inkvero/pdf-renderer`. The script also writes `src/generated/rendered.json`, which the site reads. To change
+them, edit the examples and run:
+
+```sh
+npm run examples
+```
+
+Both the PDFs and `src/generated/rendered.json` are committed, and `examples/` holds the sources and fonts. Use an
+official Node build (for example from nvm): the PDF bytes depend on Node's zlib. After updating
+`@inkvero/pdf-renderer`, run `npm run examples`; `npm test` fails while the committed files are stale. CI also has a
+job that validates the three generated PDFs as PDF/A-2a with veraPDF.
 
 ## Local development
 
@@ -51,8 +68,10 @@ an update lands in a new folder. The folder is git-ignored.
 
 ### The Inkvero packages
 
-`@inkvero/pdf-viewer` and `@inkvero/pdf-editor` are installed from npm, pinned to an exact version in
-`package.json`. To move to a newer release, set both to the same version and run `npm install`.
+All three are installed from npm and pinned to an exact version in `package.json`: `@inkvero/pdf-viewer` and
+`@inkvero/pdf-editor` in `dependencies` (they run in the browser), `@inkvero/pdf-renderer` in `devDependencies` (it
+runs only in Node, in the examples script). To move the viewer and editor to a newer release, set both to the same
+version and run `npm install`. After moving the renderer, run `npm run examples`.
 
 ## Deploying
 

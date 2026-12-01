@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from '../lib/router';
 import { sampleUrl, type Sample } from '../lib/samples';
-import { ArrowRight, Eye, Pen } from './icons';
+import { ArrowRight, Code, Eye, Pen } from './icons';
 import { PdfThumbnail } from './PdfThumbnail';
 
 export function SampleThumb({ sample, className = '' }: { sample: Sample; className?: string }) {
@@ -22,8 +22,8 @@ export function SampleThumb({ sample, className = '' }: { sample: Sample; classN
   );
 }
 
-export function SampleCard({ sample, headingLevel = 3 }: { sample: Sample; headingLevel?: 2 | 3 }) {
-  const H = headingLevel === 2 ? 'h2' : 'h3';
+export function SampleCard({ sample, headingLevel = 3 }: { sample: Sample; headingLevel?: 2 | 3 | 4 }) {
+  const H = (['h2', 'h3', 'h4'] as const)[headingLevel - 2]!;
   return (
     <article className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-lift">
       <SampleThumb sample={sample} className="border-b border-line" />
@@ -35,13 +35,18 @@ export function SampleCard({ sample, headingLevel = 3 }: { sample: Sample; headi
             <li key={s} className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">{s}</li>
           ))}
         </ul>
-        <div className="mt-auto flex gap-2 pt-5">
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
           <Link to={`/viewer?doc=${sample.id}`} className="btn btn-secondary btn-sm flex-1" aria-label={`View “${sample.title}”`}>
             <Eye width={16} height={16} /> View
           </Link>
           <Link to={`/editor?doc=${sample.id}`} className="btn btn-primary btn-sm flex-1" aria-label={`Edit “${sample.title}”`}>
             <Pen width={16} height={16} /> Edit
           </Link>
+          {sample.example && (
+            <Link to={`/renderer?example=${sample.example}`} className="btn btn-ghost btn-sm flex-1" aria-label={`See the code of “${sample.title}”`}>
+              <Code width={16} height={16} /> See the code
+            </Link>
+          )}
         </div>
       </div>
     </article>

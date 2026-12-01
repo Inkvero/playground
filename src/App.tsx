@@ -14,6 +14,7 @@ const ViewerPage = lazy(() => import('./routes/ViewerPage'));
 const EditorPage = lazy(() => import('./routes/EditorPage'));
 const Features = lazy(() => import('./routes/Features'));
 const Developers = lazy(() => import('./routes/Developers'));
+const Renderer = lazy(() => import('./routes/Renderer'));
 
 function Page({ children }: { children: ReactNode }) {
   return (
@@ -66,6 +67,8 @@ export function App() {
       return <Page><Features /></Page>;
     case '/developers':
       return <Page><Developers /></Page>;
+    case '/renderer':
+      return <Page><Renderer /></Page>;
     case '/viewer':
       return <AppPage label="Loading the viewer…"><ViewerPage /></AppPage>;
     case '/editor':
