@@ -31,7 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@inkvero/pdf-renderer": "0.5.0",
+    "@inkvero/pdf-renderer": "0.6.0",
     "@napi-rs/canvas": "1.2.1",
     "@tailwindcss/vite": "4.3.5",
     "@tesseract.js-data/deu": "1.0.0",
