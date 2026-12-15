@@ -155,13 +155,13 @@ export const SAMPLES: Sample[] = [
   {
     id: 'rendered-letter',
     title: 'Letter with an address window',
-    summary: 'A two-page letter written by the renderer: address window, facts table, QR code and an English summary.',
+    summary: 'A two-page letter written by the renderer: address window, facts table, QR code and a German summary.',
     shows: ['Generated', 'PDF/A-2a', 'Tagged text', 'QR code'],
     example: 'letter',
     pages: 2,
     ...A4,
     viewerTips: [
-      'Search for "Guthaben" and step through the matches: the text is real, selectable text.',
+      'Search for "discount" and step through the matches: the text is real, selectable text.',
       'Select and copy the address: it is text, not a picture.',
     ],
     editorTips: [
@@ -189,7 +189,7 @@ export const SAMPLES: Sample[] = [
   {
     id: 'rendered-form',
     title: 'Form with checkboxes',
-    summary: 'A one-page damage report to print and fill in by hand: lines to write on, checkboxes and two signature lines.',
+    summary: 'A one-page registration form to print and fill in by hand: lines to write on, checkboxes and two signature lines.',
     shows: ['Generated', 'PDF/A-2a', 'Print form', 'Tagged text'],
     example: 'form',
     pages: 1,
